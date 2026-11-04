@@ -21,6 +21,14 @@ Le [`README.md`](../README.md) à la racine du dépôt reste le point d'entrée 
 il contient le **guide de démarrage pas à pas** (installation, pipeline,
 lancement, Docker, dépannage) pour faire tourner l'application sans souci.
 
+### 🗺️ Répertoire [`diagrammes/`](diagrammes/README.md)
+
+14 diagrammes complets (images PNG haute résolution + **sources Mermaid
+éditables** rendues nativement par GitHub) : cas d'utilisation, BPMN, user
+journey map, classes, séquence, activités, états-transitions, composants,
+déploiement, MCD/ERD, MLD relationnel, wireframe, user flow et sitemap —
+tous adaptés au projet réel. → [`diagrammes/README.md`](diagrammes/README.md)
+
 ---
 
 ## Par où commencer selon votre profil

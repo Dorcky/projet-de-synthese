@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Wireframe — Interface Flask</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #E2E8F0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex; justify-content: center; padding: 40px;
+  }
+  .page {
+    width: 860px; background: #FFFFFF; border: 2px solid #94A3B8;
+    display: flex; flex-direction: column; min-height: 1080px;
+  }
+  /* ---------- Header ---------- */
+  header {
+    background: #CBD5E1; border-bottom: 2px solid #64748B;
+    padding: 22px 28px; display: flex; align-items: center; gap: 16px;
+  }
+  .logo-box {
+    width: 44px; height: 44px; border: 2px solid #64748B; background: #E2E8F0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: #475569; font-size: 20px;
+  }
+  .header-text .bar { background: #94A3B8; height: 12px; border-radius: 3px; }
+  .header-text .bar.main { width: 340px; margin-bottom: 8px; }
+  .header-text .bar.sub { width: 220px; height: 8px; }
+  .header-version {
+    margin-left: auto; border: 2px dashed #64748B; padding: 8px 14px;
+    font-size: 11px; color: #475569; border-radius: 6px; background: #F1F5F9;
+  }
+  /* ---------- Zone résultat ---------- */
+  .result-zone {
+    margin: 24px 28px 0; border: 2px dashed #94A3B8; background: #F8FAFC;
+    padding: 20px; text-align: center;
+  }
+  .zone-label {
+    font-size: 11px; color: #64748B; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .badge-placeholder {
+    display: inline-block; width: 300px; height: 34px; border-radius: 17px;
+    background: #CBD5E1; border: 2px solid #64748B; margin-bottom: 14px;
+  }
+  .gauge { width: 70%; height: 12px; margin: 0 auto 10px; border: 2px solid #94A3B8; border-radius: 6px; background: #FFFFFF; position: relative; }
+  .gauge::after {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 62%;
+    background: repeating-linear-gradient(45deg, #CBD5E1, #CBD5E1 6px, #E2E8F0 6px, #E2E8F0 12px);
+  }
+  .meta-line { display: inline-block; width: 300px; height: 8px; background: #CBD5E1; border-radius: 3px; }
+  /* ---------- Formulaire ---------- */
+  .form-card {
+    margin: 20px 28px; border: 2px solid #64748B; padding: 20px 24px 24px; flex: 1;
+  }
+  .form-title { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .form-title .bar { width: 240px; height: 12px; background: #94A3B8; border-radius: 3px; }
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 18px; margin-top: 16px;
+  }
+  .field label {
+    display: block; font-size: 10px; font-weight: 600; color: #475569; margin-bottom: 5px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .field .input { height: 34px; border: 2px solid #94A3B8; background: #FFFFFF; border-radius: 4px; position: relative; }
+  .field .input.value { background: #F1F5F9; }
+  .field .input.select::after {
+    content: "▾"; position: absolute; right: 8px; top: 50%; transform: translateY(-52%);
+    color: #64748B; font-size: 12px;
+  }
+  .field .input .fill { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); height: 8px; width: 55%; background: #CBD5E1; border-radius: 2px; }
+  .field.req label::after { content: " *"; color: #B91C1C; }
+  .note { font-size: 10px; color: #64748B; margin-top: 10px; }
+  /* ---------- Bouton ---------- */
+  .btn-row { display: flex; justify-content: flex-end; margin-top: 18px; }
+  .btn {
+    width: 260px; height: 44px; background: #64748B; color: #FFFFFF; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+    letter-spacing: .4px;
+  }
+  /* ---------- Footer ---------- */
+  footer { background: #CBD5E1; border-top: 2px solid #64748B; padding: 14px; text-align: center; }
+  footer .bar { width: 380px; height: 8px; background: #94A3B8; border-radius: 3px; display: inline-block; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo-box">🛡</div>
+      <div class="header-text">
+        <div class="bar main"></div>
+        <div class="bar sub"></div>
+      </div>
+      <div class="header-version">Modèle : v1.3 · Data Live</div>
+    </header>
+
+    <div class="result-zone">
+      <div class="zone-label">Zone 2 — Résultat (après soumission)</div>
+      <div class="badge-placeholder"></div>
+      <div class="gauge"></div>
+      <div class="meta-line"></div>
+    </div>
+
+    <div class="form-card">
+      <div class="zone-label">Zone 3 — Formulaire : caractéristiques de la transaction</div>
+      <div class="form-title"><div class="bar"></div></div>
+      <div class="grid">
+        <div class="field req"><label>Montant (€) [0.5–30000]</label><div class="input value"><div class="fill"></div></div></div>
+        <div class="field req"><label>Heure locale (0–23)</label><div class="input value"><div class="fill"></div></div></div>
+        <div class="field req"><label>Temps depuis dernière tx (min)</label><div class="input value"><div class="fill"></div></div></div>
+        <div class="field req"><label>Distance du domicile (km) [0–800]</label><div class="input value"><div class="fill"></div></div></div>
+        <div class="field req"><label>Ratio montant / médiane [0–80]</label><div class="input value"><div class="fill"></div></div></div>
+        <div class="field req"><label>Nb. transactions 24 h [0–200]</label><div class="input value"><div class="fill"></div></div></div>
+        <div class="field req"><label>Nb. transactions 7 j [0–500]</label><div class="input value"><div class="fill"></div></div></div>
+        <div class="field req"><label>Ancienneté compte (jours)</label><div class="input value"><div class="fill"></div></div></div>
+        <div class="field req"><label>Montant moyen 30 j (€)</label><div class="input value"><div class="fill"></div></div></div>
+        <div class="field req"><label>Score risque localisation [0–1]</label><div class="input value"><div class="fill"></div></div></div>
+        <div class="field req"><label>Catégorie du marchand (8 valeurs)</label><div class="input select value"><div class="fill"></div></div></div>
+        <div class="field req"><label>Type de transaction (4 valeurs)</label><div class="input select value"><div class="fill"></div></div></div>
+      </div>
+      <div class="note">* champ obligatoire — validation : présence, type, bornes métier, catégories fermées</div>
+      <div class="btn-row"><div class="btn">ANALYSER LA TRANSACTION</div></div>
+    </div>
+
+    <footer><div class="bar"></div></footer>
+  </div>
+</body>
+</html>

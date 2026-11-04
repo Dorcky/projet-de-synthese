@@ -1,0 +1,40 @@
+flowchart LR
+    %% ================= ACTEURS =================
+    op["Opérateur anti-fraude<br>(interface Flask)"]
+    analyst["Analyste /<br>Data scientist"]
+    dev["Développeur"]
+    ci["GitHub Actions<br>(pipeline CI/CD)"]
+    cron["Monitoring CD<br>(cron quotidien)"]
+
+    %% ================= SYSTÈME =================
+    subgraph system["Prédicteur de fraude sur cartes bancaires"]
+        uc1(["Analyser une transaction<br>(formulaire ou API)"])
+        uc2(["Consulter le verdict<br>et le score de probabilité"])
+        uc3(["Simuler un trafic<br>de production"])
+        uc4(["Consulter métriques, matrice<br>de confusion, rapport CML"])
+        uc5(["Surveiller le Data Drift<br>(PSI / KS / TV)"])
+        uc6(["Relancer un cycle<br>d'entraînement (CD)"])
+        uc7(["Entraîner et évaluer<br>le modèle"])
+        uc8(["Empaqueter et publier<br>l'image Docker"])
+        uc9(["Valider les entrées<br>utilisateur"])
+        uc10(["Journaliser la prédiction<br>(base Data Live)"])
+        uc11(["Contrôler la baseline<br>(recall, F1, précision)"])
+    end
+
+    %% ================= LIENS =================
+    op --> uc1
+    uc1 --> uc2
+    op --> uc3
+    analyst --> uc4
+    analyst --> uc5
+    analyst --> uc6
+    dev --> uc7
+    dev --> uc4
+    ci --> uc7
+    ci --> uc11
+    ci --> uc8
+    cron --> uc5
+    cron --> uc6
+    uc1 -. «include» .-> uc9
+    uc1 -. «include» .-> uc10
+    uc7 -. «include» .-> uc11

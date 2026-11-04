@@ -1,0 +1,10 @@
+stateDiagram-v2
+    direction LR
+
+    [*] --> Reçue : POST /predict ou /api/predict
+    Reçue --> Rejetée : validation KO<br>(HTTP 400)
+    Rejetée --> [*]
+    Reçue --> Analysée : validation OK
+    Analysée --> Enregistrée : verdict + probabilité<br>écrits en SQLite
+    Enregistrée --> Étiquetée : label réel confirmé<br>(simulation ou enquête)
+    Étiquetée --> [*] : exploitée par le<br>suivi de performance

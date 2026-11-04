@@ -1,0 +1,30 @@
+sequenceDiagram
+    autonumber
+    actor Cron as Monitoring CD<br>(cron quotidien)
+    participant F as Flask<br>/api/drift/check
+    participant DM as DriftMonitor
+    participant DD as DriftDetector
+    participant REF as reference_stats.json<br>(référence train)
+    participant DB as SQLite<br>(Data Live)
+    participant PL as run_pipeline.py
+    participant MS as ModelService
+
+    Cron->>F: analyse de drift
+    F->>DM: run_drift_check(db, cfg)
+    DM->>DB: collect_live_data()
+    DB-->>DM: requêtes live (features + prédictions)
+    DM->>REF: quantiles / histogrammes de référence
+    DM->>DD: detect_drift(live, reference, cfg)
+    DD-->>DM: statut par variable + verdict global
+    DM->>DB: archivage (table drift_checks)
+    DM-->>F: rapport de drift
+
+    alt Dérive détectée (≥ 2 variables ou taux de fraude prédit dévié)
+        F->>PL: subprocess run_pipeline.py --seed N+1
+        PL-->>F: nouveau modèle validé (baseline OK)
+        F->>MS: load() — rechargement à chaud
+        F->>DB: mark_last_drift_retrain()
+        note over F,MS: La nouvelle version sert les requêtes suivantes<br>sans redémarrage de l'application
+    else Pas de dérive
+        F-->>Cron: statut stable (code 0)
+    end

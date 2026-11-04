@@ -1,0 +1,55 @@
+erDiagram
+    CLIENT ||--o{ TRANSACTION : émet
+    TRANSACTION ||--|| ANALYSE : "fait l'objet de"
+    MODEL_VERSION ||--o{ ANALYSE : "produit"
+    LOT_DE_TRANSACTIONS ||--o{ CONTROLE_DRIFT : "est contrôlé par"
+
+    CLIENT {
+        string identifiant_client
+        string profil
+        number montant_median_habituel
+        number montant_moyen_30j
+        int anciennete_compte_jours
+    }
+    TRANSACTION {
+        string id_transaction
+        number montant
+        int heure_locale
+        number distance_domicile_km
+        number ratio_montant_median
+        int nb_transactions_24h
+        int nb_transactions_7j
+        number score_risque_localisation
+        string categorie_marchand
+        string type_transaction
+        datetime horodatage
+    }
+    ANALYSE {
+        string id_analyse
+        number probabilite_fraude
+        float seuil_applique
+        int verdict_0_ou_1
+        string label_reel_nullable
+    }
+    MODEL_VERSION {
+        string version
+        date date_entrainement
+        string algorithme
+        dict hyperparametres
+        float seuil_decision
+        dict metriques_test
+        bool baseline_validee
+    }
+    LOT_DE_TRANSACTIONS {
+        string id_lot
+        int nb_echantillons
+        string source
+    }
+    CONTROLE_DRIFT {
+        string id_controle
+        datetime date_controle
+        int nb_variables_en_derive
+        bool derive_detectee
+        bool reentrainement_declenche
+        dict details_par_variable
+    }

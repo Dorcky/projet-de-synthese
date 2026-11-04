@@ -1,0 +1,68 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "primaryColor": "#F0FDFA",
+    "primaryBorderColor": "#0F766E",
+    "primaryTextColor": "#1E293B",
+    "lineColor": "#94A3B8",
+    "secondaryColor": "#F8FAFC",
+    "secondaryBorderColor": "#64748B",
+    "secondaryTextColor": "#1E293B",
+    "tertiaryColor": "#FFF7ED",
+    "tertiaryBorderColor": "#D97706",
+    "tertiaryTextColor": "#1E293B",
+    "noteBkgColor": "#F8FAFC",
+    "noteTextColor": "#6B7280",
+    "noteBorderColor": "#E2E8F0",
+    "actorBkg": "#F0FDFA",
+    "actorBorder": "#0F766E",
+    "actorTextColor": "#1E293B",
+    "signalColor": "#475569",
+    "signalTextColor": "#1E293B",
+    "labelBoxBkgColor": "#F8FAFC",
+    "labelBoxBorderColor": "#94A3B8",
+    "loopTextColor": "#475569",
+    "activationBkgColor": "#CCFBF1",
+    "activationBorderColor": "#0F766E",
+    "fontSize": "14px",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "padding": 24,
+    "nodeSpacing": 60,
+    "rankSpacing": 70,
+    "htmlLabels": true
+  },
+  "sequence": {
+    "mirrorActors": false,
+    "messageAlign": "center",
+    "actorMargin": 60,
+    "width": 180,
+    "height": 50,
+    "boxMargin": 10,
+    "noteMargin": 10,
+    "messageMargin": 40
+  },
+  "class": {
+    "padding": 12
+  },
+  "er": {
+    "diagramPadding": 24,
+    "entityPadding": 18,
+    "minEntityWidth": 160,
+    "minEntityHeight": 60,
+    "layoutDirection": "TB"
+  },
+  "state": {
+    "padding": 16
+  },
+  "journey": {
+    "diagramMarginX": 24,
+    "diagramMarginY": 24,
+    "leftMargin": 120,
+    "width": 220,
+    "height": 60,
+    "boxMargin": 10
+  }
+}

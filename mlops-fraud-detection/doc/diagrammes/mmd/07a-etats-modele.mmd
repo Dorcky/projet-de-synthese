@@ -1,0 +1,24 @@
+stateDiagram-v2
+    direction TB
+
+    [*] --> NonEntraîne : installation du dépôt
+    NonEntraîne --> EnEntraînement : run_pipeline.py lancé
+    EnEntraînement --> Entraîné : RF + XGBoost entraînés<br>seuil optimal trouvé
+
+    state Entraîné <<choice>>
+    Entraîné --> Validé : baseline atteinte<br>recall ≥ 0.85, F1 ≥ 0.80,<br>précision ≥ 0.55
+    Entraîné --> ÉchecBaseline : gate de validation refusé
+    ÉchecBaseline --> EnEntraînement : nouvelle itération (--seed)
+
+    Validé --> Déployé : image Docker construite<br>ou modèle chargé par l'API
+    Déployé --> EnService : requêtes de production
+    EnService --> EnService : prédictions journalisées<br>(Data Live)
+    EnService --> DériveDétectée : monitoring CD<br>(drift ou dégradation)
+    DériveDétectée --> EnEntraînement : relance automatique<br>d'un nouveau cycle
+    Validé --> [*] : version archivée<br>(registry.json)
+
+    note right of DériveDétectée
+        Alerte CML publiée +
+        workflow ci-cd.yml relancé
+        avec le motif « drift »
+    end note

@@ -1,0 +1,98 @@
+classDiagram
+    %% ================= APPLICATION FLASK =================
+    class ApplicationFlask {
+        +create_app() Flask
+        +index() HTML
+        +html_predict() HTML
+        +api_predict() JSON
+        +health() JSON
+        +api_simulate() JSON
+        +api_drift_check() JSON
+        +api_retrain() JSON
+    }
+    class ModelService {
+        -_artifact: dict
+        -_lock: Lock
+        +load() dict
+        +predict(features) tuple
+        +version: str
+    }
+    class TransactionValidator {
+        +NUMERIC_RULES: dict
+        +CATEGORICAL_RULES: dict
+        +validate_transaction(data) tuple
+    }
+    class FraudDatabase {
+        +init_db(path)
+        +save_prediction(payload, prediction, proba, version)
+        +get_stats(path) dict
+        +get_labeled_predictions(path) list
+        +mark_last_drift_retrain(path)
+    }
+    class ModelArtifact {
+        +model: Classifier
+        +preprocessor: ColumnTransformer
+        +threshold: float
+        +metadata: dict
+    }
+
+    %% ================= DRIFT =================
+    class DriftMonitor {
+        +collect_live_data(db_path) DataFrame
+        +run_drift_check(db_path, cfg) dict
+    }
+    class DriftDetector {
+        +compute_psi(expected, actual) float
+        +detect_drift(live, reference, cfg) dict
+    }
+
+    %% ================= PIPELINE ML =================
+    class PipelineRunner {
+        +run_pipeline(cfg, seed, fast) int
+    }
+    class DataGenerator {
+        +generate_synthetic_transactions(n, fraud_ratio, drift)
+        +load_kaggle_creditcard(csv_path) DataFrame
+        +generate_dataset(cfg, seed, drift) DataFrame
+    }
+    class DataPreparer {
+        +clean_dataframe(df) DataFrame
+        +build_preprocessor() ColumnTransformer
+        +prepare_data(cfg) dict
+    }
+    class ModelTrainer {
+        +build_models(cfg) dict
+        +optimize_threshold(y, proba, cfg) float
+        +train_models(cfg) tuple
+        +select_best_model(results, cfg) dict
+    }
+    class ModelEvaluator {
+        +evaluate_model(model, threshold, X, y) dict
+        +plot_confusion_matrix(cm, cfg) str
+        +plot_roc_pr_curves(model, X, y, cfg) str
+        +build_reference_stats(frame, cfg) dict
+    }
+    class BaselineValidator {
+        +check_baseline(test_metrics, baseline_cfg) dict
+    }
+    class CMLReporter {
+        +build_report_md(metrics, metadata) str
+        +generate_report_file(metrics, metadata, cfg) str
+    }
+
+    %% ================= RELATIONS =================
+    ApplicationFlask --> ModelService : scoring
+    ApplicationFlask --> TransactionValidator : contrôle des entrées
+    ApplicationFlask --> FraudDatabase : journalisation
+    ApplicationFlask --> DriftMonitor : POST /api/drift/check
+    ApplicationFlask --> PipelineRunner : POST /api/retrain
+    ModelService ..> ModelArtifact : charge (joblib)
+    DriftMonitor --> DriftDetector : calcul PSI / KS / TV
+    DriftMonitor --> FraudDatabase : lit le Data Live
+    PipelineRunner --> DataGenerator : étape 1
+    PipelineRunner --> DataPreparer : étape 2
+    PipelineRunner --> ModelTrainer : étape 3
+    PipelineRunner --> ModelEvaluator : étape 4
+    PipelineRunner --> BaselineValidator : étape 5 (gate)
+    PipelineRunner --> CMLReporter : étape 6 (report.md)
+    ModelEvaluator ..> ModelTrainer : modèle entraîné

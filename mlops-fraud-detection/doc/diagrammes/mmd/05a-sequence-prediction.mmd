@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor Op as Opérateur
+    participant UI as Interface Flask<br>(formulaire /api)
+    participant V as TransactionValidator
+    participant MS as ModelService
+    participant MP as Préprocesseur<br>(joblib)
+    participant ML as Modèle RF/XGBoost<br>(joblib)
+    participant DB as SQLite<br>(Data Live)
+
+    Op->>UI: saisie de la transaction (12 champs)
+    UI->>V: validate_transaction(data)
+    V-->>UI: (clean, errors)
+
+    alt Entrées invalides
+        UI-->>Op: HTTP 400 + liste des erreurs en clair
+    else Entrées valides
+        UI->>MS: predict(clean)
+        MS->>MP: transform(features)
+        MP-->>MS: X encodé (22 colonnes)
+        MS->>ML: predict_proba(X)
+        ML-->>MS: probabilité de fraude p
+        MS-->>UI: (prediction, p, seuil)
+        UI->>DB: save_prediction(payload, verdict, p, version)
+        DB-->>UI: id de la ligne
+        UI-->>Op: verdict Légitime / Frauduleuse<br>+ probabilité % + seuil
+    end
+
+    note over DB: Chaque prédiction alimente le jeu « Data Live »

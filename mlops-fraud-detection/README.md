@@ -22,6 +22,7 @@ automatique d'un nouveau cycle de déploiement continu (CD).
 | [`doc/03-fonctionnalites.md`](doc/03-fonctionnalites.md) | Catalogue des fonctionnalités de l'application et leur utilisation |
 | [`doc/04-methodologie-entrainement.md`](doc/04-methodologie-entrainement.md) | Méthodologie ML : déséquilibre, seuil optimal, baseline, ré-entraînement |
 | [`doc/05-dictionnaire-code.md`](doc/05-dictionnaire-code.md) | **Dictionnaire fonctionnalités → fichiers** (où est implémentée chaque fonctionnalité) |
+| [`doc/diagrammes/`](doc/diagrammes/README.md) | **14 diagrammes** (UML, BPMN, BDD, UI/UX) — images PNG + sources Mermaid éditables |
 
 ---
 
@@ -129,6 +130,7 @@ maximise le F1 sous contrainte de rappel ≥ 0.85 sur le jeu de validation.
 ├── models/                     # Artefacts : model_final.joblib, metadata...
 ├── reports/                    # report.md, metrics.json, figures/
 ├── doc/                        # Documentation détaillée (cf. tableau ci-dessus)
+│   └── diagrammes/             # 14 diagrammes (PNG + sources Mermaid)
 ├── Dockerfile                  # Image modèle + Flask (utilisateur non root)
 └── Makefile                    # pipeline / app / test / drift / docker
 ```

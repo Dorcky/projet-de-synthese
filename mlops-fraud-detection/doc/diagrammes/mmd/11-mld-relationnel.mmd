@@ -1,0 +1,21 @@
+erDiagram
+    predictions {
+        INTEGER id PK "AUTOINCREMENT"
+        TEXT created_at "NOT NULL — horodatage UTC"
+        TEXT model_version "ex. v1.3 (réf. metadata.json)"
+        TEXT payload_json "NOT NULL — les 12 variables de la transaction"
+        INTEGER prediction "NOT NULL — 0 légitime / 1 fraude"
+        REAL fraud_probability "NOT NULL — probabilité de fraude"
+        INTEGER true_label "NULLABLE — 0/1 quand le label réel arrive"
+    }
+    drift_checks {
+        INTEGER id PK "AUTOINCREMENT"
+        TEXT created_at "NOT NULL — horodatage de l'analyse"
+        INTEGER n_samples "nb de requêtes live analysées"
+        INTEGER drifted "1 si dérive détectée, sinon 0"
+        INTEGER retrain_triggered "DEFAULT 0 — marqué par /api/retrain"
+        TEXT details_json "rapport PSI/KS/TV complet par variable"
+    }
+
+    predictions }o--|| model_versions : "model_version (référence logique)"
+    drift_checks }o--o| predictions : "porte sur le lot analysé"

@@ -1,0 +1,39 @@
+flowchart TD
+    root["🛡️ Prédicteur de fraude CB"]
+    root --> flaskUI["Application Flask<br>(port 5000)"]
+    root --> dash["Dashboard Next.js<br>(port 3000)"]
+    root --> docs["Documentation<br>(doc/)"]
+
+    flaskUI --> fp1["/ — formulaire<br>de transaction"]
+    flaskUI --> fp2["/predict — résultat<br>de l'analyse (POST)"]
+    flaskUI --> fapi["API JSON"]
+
+    fapi --> fapi1["/api/predict<br>prédiction (POST)"]
+    fapi --> fapi2["/health<br>état du service"]
+    fapi --> fapi3["/api/model/info<br>algorithme · seuil · variables"]
+    fapi --> fapi4["/api/simulate/live<br>trafic simulé (POST)"]
+    fapi --> fapi5["/api/live/stats<br>statistiques Data Live"]
+    fapi --> fapi6["/api/live/performance<br>rappel · précision · F1 réels"]
+    fapi --> fapi7["/api/drift/check<br>analyse de drift (POST)"]
+    fapi --> fapi8["/api/retrain<br>relance du pipeline (POST)"]
+
+    dash --> d1["Vue d'ensemble"]
+    dash --> d2["Modèle & Métriques"]
+    dash --> d3["Pipeline CI/CD"]
+    dash --> d4["Prédiction live"]
+    dash --> d5["Drift & CD"]
+
+    docs --> do1["README — démarrage<br>pas à pas"]
+    docs --> do2["01 à 05 — guides<br>projet · interface · fonctionnalités<br>méthodologie · dictionnaire"]
+    docs --> do3["diagrammes/<br>14 diagrammes UML · BDD · UI"]
+
+    classDef rootN fill:#F0FDFA,stroke:#0F766E,stroke-width:2.5px,color:#1E293B
+    classDef sectionN fill:#F8FAFC,stroke:#64748B,stroke-width:2px,color:#1E293B
+    classDef pageN fill:#FFFFFF,stroke:#94A3B8,stroke-width:1.5px,color:#1E293B
+    classDef apiN fill:#FFF7ED,stroke:#D97706,stroke-width:1.5px,color:#1E293B
+
+    class root rootN
+    class flaskUI,dash,docs sectionN
+    class fp1,fp2,d1,d2,d3,d4,d5,do1,do2,do3 pageN
+    class fapi sectionN
+    class fapi1,fapi2,fapi3,fapi4,fapi5,fapi6,fapi7,fapi8 apiN
