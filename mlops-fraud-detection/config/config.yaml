@@ -1,0 +1,64 @@
+# =====================================================================
+# Configuration globale du pipeline MLOps — Détection de fraude CB
+# =====================================================================
+
+data:
+  n_samples: 60000            # Taille du jeu de données généré
+  fraud_ratio: 0.007          # ~0.7% de fraudes (fort déséquilibre)
+  random_state: 42
+  # Option Kaggle : renseigner un chemin vers creditcard.csv pour
+  # utiliser le jeu public « Credit Card Fraud Detection » à la place
+  # de la génération synthétique. null => génération synthétique.
+  kaggle_csv: null
+
+features:
+  target: is_fraud
+
+split:
+  test_size: 0.15             # Part du jeu de test (isolé)
+  val_size: 0.15              # Part du jeu de validation (seuil de décision)
+
+models:
+  random_forest:
+    n_estimators: 300
+    max_depth: null
+    min_samples_leaf: 2
+    class_weight: balanced
+  xgboost:
+    n_estimators: 350
+    learning_rate: 0.1
+    max_depth: 5
+    subsample: 0.9
+    colsample_bytree: 0.9
+    eval_metric: logloss
+
+threshold:
+  search_min: 0.05            # Recherche du seuil de décision optimal
+  search_max: 0.95
+  search_step: 0.005
+  recall_target: 0.85         # Rappel visé sur la classe fraude (validation)
+
+baseline:
+  recall_min: 0.85            # Rappel minimum sur la classe frauduleuse
+  f1_min: 0.80                # F1-score (classe fraude) minimum
+  precision_min: 0.55         # Précision minimum (limiter les fausses alertes)
+
+drift:
+  psi_warning: 0.10           # PSI au-delà duquel une variable est « en alerte »
+  psi_alert: 0.20             # PSI au-delà duquel une variable est « en dérive »
+  ks_alpha: 0.05              # Seuil p-value du test de Kolmogorov-Smirnov
+  tv_alert: 0.20              # Distance totale de variation (catégorielles)
+  min_drifted_features: 2     # Nb de variables en dérive pour alerter
+  fraud_rate_relative_change: 0.5   # Variation relative du taux de fraude prédit
+  min_live_samples: 100       # Nb minimum de requêtes live pour analyser
+
+app:
+  host: 0.0.0.0
+  port: 5000
+  db_path: db/fraud_app.db
+
+paths:
+  data_raw: data/raw/transactions.csv
+  data_processed: data/processed
+  models_dir: models
+  reports_dir: reports

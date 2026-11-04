@@ -1,0 +1,81 @@
+# =====================================================================
+# CD — Surveillance en production : Data Drift & relance du pipeline
+# =====================================================================
+# Exécution périodique (quotidienne) ou manuelle. Le script compare les
+# requêtes stockées en production (base SQLite « Data Live ») aux
+# statistiques d'entraînement. En cas de dérive significative (code 2),
+# un nouveau cycle CI/CD est déclenché automatiquement.
+#
+# NB : en production, la base `fraud_app.db` est un volume persistant du
+# conteneur (cf. Dockerfile) ou une base managée ; ici elle est récupérée
+# depuis l'artifact `live-db` publié par le déploiement.
+name: CD — Monitoring (Data Drift) & Relance
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # chaque jour à 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  pull-requests: write
+
+jobs:
+  drift-check:
+    name: Détection de dérive
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Installation des dépendances
+        run: pip install -r requirements.txt
+
+      - name: Récupération de la base Data Live (si publiée)
+        uses: actions/download-artifact@v4
+        with:
+          name: live-db
+          path: db/
+        continue-on-error: true
+
+      - name: Analyse du Data Drift
+        id: drift
+        run: |
+          set +e
+          python scripts/check_drift.py
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          # code 0 : pas de drift · code 2 : drift détecté
+          test $code -ne 1
+
+      - name: Relance du pipeline CI/CD si dérive
+        if: steps.drift.outputs.exit_code == '2'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "Dérive détectée — déclenchement d'un nouveau cycle d'entraînement"
+          gh workflow run ci-cd.yml \
+            -f retrain_reason="Data drift détecté par le monitoring CD"
+
+      - name: CML — commentaire d'alerte
+        if: steps.drift.outputs.exit_code == '2'
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pip install cml
+          {
+            echo "🚨 **Alerte Data Drift** — les requêtes de production s'écartent"
+            echo "des données d'entraînement. Un nouveau cycle CI/CD a été déclenché."
+            echo ""
+            echo '```'
+            cat reports/drift_report.json
+            echo '```'
+          } > drift-alert.md
+          cml send-comment drift-alert.md

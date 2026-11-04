@@ -1,0 +1,36 @@
+{
+  "model_version": "v1.3",
+  "iteration": 3,
+  "trained_at": "2026-11-04T14:27:31+00:00",
+  "algorithm": "RandomForest",
+  "threshold": 0.1999999999999999,
+  "params": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced"
+  },
+  "data": {
+    "n_samples": 60000,
+    "fraud_ratio": 0.007,
+    "random_state": 1003
+  },
+  "features": {
+    "numeric": [
+      "amount",
+      "time_since_last_tx",
+      "distance_from_home",
+      "ratio_amount_median",
+      "nb_tx_24h",
+      "nb_tx_7d",
+      "account_age_days",
+      "avg_amount_30d",
+      "hour",
+      "location_risk_score"
+    ],
+    "categorical": [
+      "merchant_category",
+      "transaction_type"
+    ]
+  }
+}

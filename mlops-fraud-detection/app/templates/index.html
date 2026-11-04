@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prédicteur de fraude CB — Interface Flask</title>
+  <style>
+    :root { --ok:#047857; --ko:#b91c1c; --bg:#f8fafc; --card:#ffffff; --line:#e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color:#0f172a;
+           min-height: 100vh; display:flex; flex-direction:column; }
+    header { background:#0f172a; color:#fff; padding: 1.1rem 1.5rem; }
+    header h1 { font-size: 1.15rem; font-weight: 600; }
+    header p { font-size: .8rem; opacity:.75; margin-top:.15rem; }
+    main { flex:1; width:100%; max-width: 860px; margin: 0 auto; padding: 1.5rem; }
+    .card { background: var(--card); border:1px solid var(--line); border-radius:12px;
+            padding: 1.25rem; margin-bottom: 1.25rem; }
+    h2 { font-size: .95rem; margin-bottom: .9rem; color:#334155; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:.8rem; }
+    label { font-size:.74rem; font-weight:600; color:#475569; display:block; margin-bottom:.25rem; }
+    input, select { width:100%; padding:.5rem .6rem; border:1px solid var(--line); border-radius:8px;
+                    font-size:.85rem; background:#fff; }
+    input:focus, select:focus { outline:2px solid #99f6e4; border-color:#0d9488; }
+    button { background:#0f766e; color:#fff; border:none; border-radius:8px; padding:.7rem 1.4rem;
+             font-size:.9rem; font-weight:600; cursor:pointer; }
+    button:hover { background:#115e59; }
+    .result { text-align:center; padding:1.2rem; border-radius:12px; }
+    .result.ok { background:#ecfdf5; border:1px solid #a7f3d0; }
+    .result.ko { background:#fef2f2; border:1px solid #fecaca; }
+    .badge { display:inline-block; padding:.35rem 1rem; border-radius:999px; font-weight:700;
+             font-size:.95rem; color:#fff; }
+    .badge.ok { background: var(--ok); } .badge.ko { background: var(--ko); }
+    .meter { height:10px; border-radius:999px; background:#e2e8f0; margin:.8rem auto .3rem; max-width:420px; overflow:hidden; }
+    .meter > div { height:100%; border-radius:999px; }
+    .errors { background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; padding:.8rem 1rem;
+              border-radius:10px; font-size:.82rem; margin-bottom:1rem; }
+    .errors li { margin-left:1.1rem; }
+    .meta { font-size:.75rem; color:#64748b; margin-top:.6rem; }
+    footer { background:#0f172a; color:#94a3b8; text-align:center; font-size:.72rem;
+             padding:.8rem; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🛡️ Prédicteur de fraude sur cartes bancaires</h1>
+  <p>Interface Flask — modèle {{ model_version or "non chargé" }} · les requêtes sont enregistrées en base locale (Data Live)</p>
+</header>
+
+<main>
+  {% if errors %}
+    <div class="errors"><strong>Entrées invalides :</strong>
+      <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+    </div>
+  {% endif %}
+
+  {% if result %}
+    <div class="card">
+      <h2>Résultat de la prédiction</h2>
+      <div class="result {{ 'ko' if result.prediction == 1 else 'ok' }}">
+        <span class="badge {{ 'ko' if result.prediction == 1 else 'ok' }}">
+          {{ '⚠️ Transaction FRAUDULEUSE' if result.prediction == 1 else '✅ Transaction LÉGITIME' }}
+        </span>
+        <div class="meter">
+          <div style="width: {{ result.fraud_probability }}%;
+                      background: {{ '#b91c1c' if result.prediction == 1 else '#047857' }};"></div>
+        </div>
+        <p class="meta">Probabilité de fraude : <strong>{{ result.fraud_probability }} %</strong>
+           · seuil de décision : {{ '%.2f'|format(result.threshold) }}</p>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="card">
+    <h2>Caractéristiques de la transaction</h2>
+    <form method="POST" action="/predict">
+      <div class="grid">
+        <div><label>Montant (€)</label>
+          <input name="amount" type="number" step="0.01" min="0.5" max="30000" value="42.90" required></div>
+        <div><label>Heure locale (0–23)</label>
+          <input name="hour" type="number" min="0" max="23" value="13" required></div>
+        <div><label>Catégorie du marchand</label>
+          <select name="merchant_category" required>
+            {% for c in categories %}<option value="{{ c }}" {{ 'selected' if c == 'grocery' }}>{{ c }}</option>{% endfor %}
+          </select></div>
+        <div><label>Type de transaction</label>
+          <select name="transaction_type" required>
+            {% for t in types %}<option value="{{ t }}" {{ 'selected' if t == 'contactless' }}>{{ t }}</option>{% endfor %}
+          </select></div>
+        <div><label>Temps depuis dernière transaction (min)</label>
+          <input name="time_since_last_tx" type="number" step="0.1" min="0.5" max="30000" value="120" required></div>
+        <div><label>Distance du domicile (km)</label>
+          <input name="distance_from_home" type="number" step="0.1" min="0" max="800" value="3.2" required></div>
+        <div><label>Ratio montant / médiane client</label>
+          <input name="ratio_amount_median" type="number" step="0.01" min="0" max="80" value="1.1" required></div>
+        <div><label>Nb. transactions 24 h</label>
+          <input name="nb_tx_24h" type="number" min="0" max="200" value="4" required></div>
+        <div><label>Nb. transactions 7 j</label>
+          <input name="nb_tx_7d" type="number" min="0" max="500" value="22" required></div>
+        <div><label>Ancienneté du compte (jours)</label>
+          <input name="account_age_days" type="number" min="1" max="25000" value="1500" required></div>
+        <div><label>Montant moyen 30 j (€)</label>
+          <input name="avg_amount_30d" type="number" step="0.01" min="0" max="10000" value="35" required></div>
+        <div><label>Score de risque de localisation (0–1)</label>
+          <input name="location_risk_score" type="number" step="0.01" min="0" max="1" value="0.12" required></div>
+      </div>
+      <p style="margin-top:1rem"><button type="submit">Analyser la transaction</button></p>
+    </form>
+  </div>
+</main>
+
+<footer>Projet MLOps — Classification &amp; Monitoring · Pipeline CI/CD (GitHub Actions + CML) · Docker · Data Drift</footer>
+</body>
+</html>

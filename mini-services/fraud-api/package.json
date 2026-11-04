@@ -1,0 +1,8 @@
+{
+  "name": "fraud-api",
+  "version": "1.0.0",
+  "description": "Mini-service Flask : mod\u00e8le de d\u00e9tection de fraude + drift (port 5000)",
+  "scripts": {
+    "dev": "cd ../../mlops-fraud-detection && exec python3 -m app.flask_app"
+  }
+}

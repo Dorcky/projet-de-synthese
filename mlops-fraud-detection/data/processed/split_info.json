@@ -1,0 +1,14 @@
+{
+  "total_samples": 60120,
+  "total_fraud": 445,
+  "total_fraud_rate": 0.007401862940785097,
+  "train_size": 42084,
+  "val_size": 9018,
+  "test_size": 9018,
+  "train_fraud": 312,
+  "val_fraud": 67,
+  "test_fraud": 66,
+  "train_fraud_rate": 0.007413743940690049,
+  "test_fraud_rate": 0.007318695941450432,
+  "n_features_encoded": 22
+}

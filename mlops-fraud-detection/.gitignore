@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Données volumineuses (régénérées par le pipeline)
+data/raw/*.csv
+data/processed/*.npy
+
+# Artefacts de suivi locaux
+db/*.db
+reports/drift_report.json
+
+# Environnement
+.env
+*.log
+
+# DVC / MLflow locaux (optionnels)
+mlruns/
+.dvc/
