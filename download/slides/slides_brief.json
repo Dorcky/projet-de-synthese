@@ -1,0 +1,87 @@
+{
+  "design": {
+    "title": "Détection de fraude par carte bancaire — Pipeline MLOps de bout en bout",
+    "style_name": "Fintech Security — dark charcoal, accent ambre, sémantique vert/rouge",
+    "palette": {
+      "background": "#0D1117",
+      "primary": "#F0F4F8",
+      "accent": "#F5A623",
+      "muted": "#96A4B3",
+      "ok": "#34D399",
+      "danger": "#F87171",
+      "surface": "#17212C"
+    },
+    "typography": {
+      "heading": "Space Grotesk",
+      "body": "Inter",
+      "numeric": "JetBrains Mono"
+    },
+    "reference": "Deck technique type Vercel/GitHub Universe — sombre, dense, chiffres en mono"
+  },
+  "global_css_path": "/home/z/my-project/download/slides/global.css",
+  "slides_dir": "/home/z/my-project/download/slides",
+  "language": "fr",
+  "speaker_notes": "none",
+  "slides": [
+    {
+      "title": "Couverture — Détection de fraude par carte bancaire",
+      "layout": "cover",
+      "output_path": "/home/z/my-project/download/slides/slide_01.html",
+      "task_brief": "COUVERTURE plein écran. Image de fond : https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/63b5e1e12015.jpg (cadenas holographique lumineux sur circuits) — recouverte d'un dégradé sombre très opaque (linear-gradient 90deg, rgba(13,17,23,0.97) 0% → rgba(13,17,23,0.82) 55% → rgba(13,17,23,0.55) 100%) pour garantir un contraste AA total du texte à gauche. Kicker en haut : « PROJET MLOPS · SÉCURITÉ DES PAIEMENTS ». Titre display (font-heading, --fs-display, 2 lignes max) : « Détection de fraude par carte bancaire ». Sous-titre (--fs-h3, --muted, largeur ~640px) : « Un pipeline MLOps de bout en bout : de la donnée synthétique au modèle surveillé en production — entraînement reproductible, porte de qualité bloquante, déploiement Docker et réentraînement automatique sur dérive. » Rangée de 4 mini-stats (font-num, chiffre en --accent, libellé en --muted) : « 93,9 % — rappel fraude », « 0,970 — ROC-AUC », « 60 120 — transactions », « 24 — tests automatisés ». En bas : une ligne de chips technologiques : Python 3.11 · scikit-learn · XGBoost · Flask · Docker · GitHub Actions · CML · SQLite · Next.js. Badge discret coin supérieur droit : « Itération en production : v1.3 · seuil 0,20 » (chip bordure --border-accent)."
+    },
+    {
+      "title": "Le problème — classes déséquilibrées",
+      "layout": "split text+image",
+      "output_path": "/home/z/my-project/download/slides/slide_02.html",
+      "task_brief": "SPLIT 58/42 : texte à gauche, image à droite. Kicker : « CONTEXTE & ENJEUX ». Titre h1 : « Trouver 66 fraudes parmi 9 018 transactions ». Chapeau (--fs-body, --muted) : « La fraude représente à peine 0,74 % des transactions. Un modèle naïf qui répondrait « légitime » à tout atteindrait 99,3 % d'exactitude… sans attraper un seul fraudeur. » Puis 3 blocs enjeux (icône Material Icons dans une pastille --accent-soft, titre h3, 1–2 phrases --fs-small --muted) : 1) icône balance — « Déséquilibre extrême » : « L'accuracy est trompeuse : le vrai duel se joue sur le rappel et le F1 de la classe fraude. » 2) icône payments — « Coût asymétrique » : « Chaque fraude manquée coûte cher ; chaque faux positif bloque un client légitime et fatigue les analystes. » 3) icône trending_down — « Des modèles qui périment » : « Les schémas de fraude évoluent sans cesse : sans surveillance, la performance se dégrade en silence. » Colonne droite : image https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6753c01d06fd.jpeg (terminal de paiement NFC) dans un cadre arrondi .card avec léger voile sombre, et SOUS l'image une carte .card-accent avec 4 stats empilées (font-num) : « 60 120 transactions générées », « 0,74 % taux de fraude », « 12 caractéristiques (10 numériques + 2 catégorielles) », « 66 fraudes dans le jeu de test »."
+    },
+    {
+      "title": "Architecture du pipeline",
+      "layout": "pipeline flow cards",
+      "output_path": "/home/z/my-project/download/slides/slide_03.html",
+      "task_brief": "PIPELINE en grille 4×2 de cartes numérotées (pas de SVG, pas de connecteurs : simple grille). Kicker : « ARCHITECTURE GLOBALE ». Titre h1 : « Un pipeline reproductible, de la donnée au modèle en production ». 8 étapes, chacune : numéro font-num en --accent (01…08), titre h3, description --fs-small --muted : 01 « Génération de données » — générateur synthétique réaliste, bruit d'étiquettes contrôlé ; 02 « Préparation » — split stratifié 70 / 15 / 15, préprocesseur (standardisation + one-hot) ; 03 « Entraînement » — RandomForest & XGBoost comparés, classes pondérées ; 04 « Seuil optimal » — F1 maximisé sous contrainte de rappel ≥ 0,85 sur la validation ; 05 « Évaluation & porte qualité » — baselines bloquantes, rapport CML automatique ; 06 « Empaquetage » — image Docker publiée sur GHCR ; 07 « Service » — API Flask + journalisation SQLite ; 08 « Boucle fermée » — dérive détectée → réentraînement automatique. Les cartes 05 et 08 ont un bord --border-accent pour marquer la porte qualité et la boucle MLOps. Bandeau bas (.card, pleine largeur) : icône terminal Material Icons + texte --fs-small : « Un point d'entrée unique : scripts/run_pipeline.py --seed 42 rejoue toute la chaîne à l'identique — données, entraînement, évaluation, rapports. »"
+    },
+    {
+      "title": "Méthodologie d'entraînement",
+      "layout": "comparison 2 colonnes + bannière",
+      "output_path": "/home/z/my-project/download/slides/slide_04.html",
+      "task_brief": "COMPARAISON 2 colonnes + bannière seuil. Kicker : « MÉTHODOLOGIE D'ENTRAÎNEMENT ». Titre h1 : « Deux modèles comparés, un arbitrage par le seuil ». Colonne gauche (carte .card-accent avec badge « SÉLECTIONNÉ » vert --ok en haut à droite) : titre h2 « RandomForest », lignes clé→valeur en --fs-small : « 300 arbres · min_samples_leaf 2 · class_weight = balanced » ; « F1 validation : 0,861 · ROC-AUC : 0,955 » ; « Robuste, peu de réglages, importance des variables native » ; « Seuil retenu : 0,20 ». Colonne droite (carte .card, badge « CANDIDAT » neutre) : titre h2 « XGBoost », lignes : « scale_pos_weight ≈ 135 · learning_rate 0,08 · max_depth 5 » ; « F1 validation : 0,853 · ROC-AUC : 0,950 » ; « Très performant mais plus sensible au surapprentissage » ; « Écarté au profit du F1 validation supérieur ». Bannière pleine largeur sous les colonnes (fond --accent-soft, bord gauche 3px --accent) : titre h3 « Optimisation du seuil de décision » + texte --fs-small : « On balaie tous les seuils sur la validation et l'on retient celui qui maximise le F1 sous contrainte de rappel ≥ 0,85. v1.3 → seuil = 0,20. SMOTE a été écarté : générer des fraudes artificielles déformait les distributions ; la pondération de classes fait le même travail sans fabriquer d'exemples. » Ligne du bas (--muted, --fs-small) : « 60 120 transactions → 42 084 train / 9 018 validation / 9 018 test (stratifié, seed 42) · 22 variables après encodage one-hot »."
+    },
+    {
+      "title": "Résultats v1.3",
+      "layout": "stats + matrice de confusion",
+      "output_path": "/home/z/my-project/download/slides/slide_05.html",
+      "task_brief": "SLIDE RÉSULTATS. Kicker : « RÉSULTATS · JEU DE TEST — 9 018 TRANSACTIONS ». Titre h1 : « v1.3 — RandomForest intercepte 94 % des fraudes ». Zone gauche (55 %) : 4 grandes cartes stats en grille 2×2 — valeur énorme en font-num --accent (~44px), libellé --fs-small --muted : « 93,9 % — Rappel fraude (66 fraudes, 62 interceptées) », « 77,5 % — Précision fraude », « 84,9 % — F1 score (classe fraude) », « 0,970 — ROC-AUC ». Sous la grille, une carte pleine largeur (--ok-soft, texte --primary) : « Lecture : 4 fraudes seulement passent inaperçues sur 66 — et 18 fausses alertes sur 8 952 transactions légitimes, soit 0,2 % de perturbation client. Exactitude globale : 99,76 %. » Zone droite (45 %) : carte .card « Matrice de confusion » : table HTML 3×3 propre — en-têtes colonnes « Prédit légitime / Prédit fraude », lignes « Réel légitime / Réel fraude » ; cellules chiffrées en font-num : TN 8 934 (fond --ok-soft), FP 18 (fond --danger-soft), FN 4 (fond --danger-soft), TP 62 (fond --ok-soft) ; légendes --fs-micro sous chaque quadrant : « vrais négatifs », « fausses alertes », « fraudes manquées », « fraudes détectées ». Note bas de carte : « Seuil 0,20 appliqué aux probabilités du modèle · average precision 0,676 »."
+    },
+    {
+      "title": "Qualité & gouvernance — porte bloquante",
+      "layout": "gate checks + cartes",
+      "output_path": "/home/z/my-project/download/slides/slide_06.html",
+      "task_brief": "PORTE QUALITÉ. Kicker : « QUALITÉ & GOUVERNANCE ». Titre h1 : « Une porte de qualité bloquante avant tout déploiement ». Rangée de 3 cartes check (chaque carte : icône check_circle en --ok, critère h3, « exigé → obtenu » en font-num) : « Rappel fraude — exigé ≥ 0,85 · obtenu 0,939 ✓ », « F1 fraude — exigé ≥ 0,80 · obtenu 0,849 ✓ », « Précision fraude — exigé ≥ 0,55 · obtenu 0,775 ✓ ». Dessous, bandeau d'alerte (fond --danger-soft, bord gauche 3px --danger, icône block) : « Un seul critère manqué → le pipeline échoue. Aucune image Docker n'est construite, rien ne part en production. » Puis 3 cartes en ligne : 1) icône description « Rapport CML automatique » — « Chaque pull request reçoit métriques clés, matrice de confusion, courbes ROC & précision-rappel et importance des variables. » 2) icône verified « 24 tests pytest » — « Validation des entrées, optimisation du seuil, détection de drift, API Flask : la suite entière doit passer avant l'entraînement. » 3) icône inventory_2 « Traçabilité totale » — « models/, metrics/, data/ et reports/ versionnés à chaque itération — registre consultable : v1.1 → v1.2 → v1.3, toutes validées. »"
+    },
+    {
+      "title": "CI/CD — deux workflows GitHub Actions",
+      "layout": "two workflow columns",
+      "output_path": "/home/z/my-project/download/slides/slide_07.html",
+      "task_brief": "CI/CD en 2 colonnes workflow. Kicker : « INTÉGRATION & DÉPLOIEMENT CONTINUS ». Titre h1 : « Deux workflows GitHub Actions orchestrent le cycle ». Colonne gauche, carte .card-accent, en-tête : icône all_inclusive + titre h2 « ci-cd.yml — à chaque push / PR » ; liste de 6 étapes numérotées (numéro font-num --accent, texte --fs-small) : 1 « tests pytest — 24 tests verts exigés », 2 « run_pipeline --seed 42 — données, entraînement, évaluation », 3 « porte de qualité — baselines bloquantes », 4 « rapport CML — publié dans la PR », 5 « build image Docker », 6 « push GHCR — image versionnée ». Colonne droite, carte .card, en-tête : icône schedule + titre h2 « cd-monitor.yml — chaque nuit (cron) » ; liste de 4 étapes : 1 « check_drift — PSI, KS, TV sur les données live », 2 « code de sortie 2 si dérive confirmée », 3 « gh workflow run ci-cd.yml — déclenchement automatique », 4 « nouveau modèle entraîné, validé et déployé ». Bandeau bas (carte pleine largeur, icône deployed_code) : « Image de production : conteneur non-root · volume /data pour modèles & SQLite · HEALTHCHECK intégré · Gunicorn en frontal. » Ligne finale --muted --fs-small : « Aucune intervention manuelle entre le push Git et l'image publiée sur le registre. »"
+    },
+    {
+      "title": "Surveillance & drift",
+      "layout": "monitoring cards + exemple réel",
+      "output_path": "/home/z/my-project/download/slides/slide_08.html",
+      "task_brief": "SURVEILLANCE / DRIFT. Kicker : « SURVEILLANCE CONTINUE ». Titre h1 : « Le modèle vieillit ? Le système le détecte et se relance seul ». Rangée de 3 cartes méthodes (icône Material Icons, titre h3, 1 phrase --fs-small --muted) : icône query_stats « PSI + KS » — «Indices de stabilité de population et test de Kolmogorov-Smirnov sur chaque variable numérique.» ; icône category « Variation totale » — «Distance statistique sur les variables catégorielles (merchant_category, transaction_type).» ; icôe percent « Taux de fraudes prédites » — «Alerte si le taux prédit s'écarte de plus de 50 % du taux de référence.» Bandeau règle centrale (fond --accent-soft, bord --border-accent, icôe notification_important, texte h3) : « Règle d'alerte : ≥ 2 variables en dérive confirmée → réentraînement automatique déclenché. » Zone basse en 2 cartes côte à côte : gauche (carte .card) titre h3 « Exemple réel — contrôle du jour » avec mini-table font-num --fs-small : « nb_tx_24h — PSI 0,412 — statut DRIFT (rouge --danger) », « ratio_amount_median — PSI 0,174 — warning (ambre) », « distance_from_home — PSI 0,133 — warning (ambre) », « amount — PSI 0,085 — stable (vert --ok) » + note --fs-micro « 2 304 transactions live analysées contre la référence v1.2 ». Droite (carte .card) titre h3 « Mémoire & continuité » : « Chaque prédiction et chaque contrôle sont archivés dans SQLite (tables predictions et drift_checks, flag retrain_triggered). ModelService recharge le modèle à chaud dès qu'un nouvel artefact est publié — sans coupure de service. »"
+    },
+    {
+      "title": "Application & interfaces",
+      "layout": "bento grid",
+      "output_path": "/home/z/my-project/download/slides/slide_09.html",
+      "task_brief": "BENTO GRID 5 cellules (grille 3 colonnes × 2 lignes, une cellule fusionnée). Kicker : « APPLICATION & INTERFACES ». Titre h1 : « Une API Flask prête pour la production, un dashboard temps réel ». Cellule 1 (grande, .card-accent, occupe 2 colonnes) : icône hub, titre h3 « API Flask — 10 routes », liste compacte font-num --fs-small en 2 colonnes internes : « POST /predict », « POST /api/predict », « GET /api/model/info », « POST /api/simulate/live », « GET /api/live/stats », « GET /api/live/performance », « POST /api/drift/check », « POST /api/retrain », « GET /health », « GET / ». Cellule 2 (.card) : icône rule, titre h3 « Validation stricte » — « 12 champs contrôlés par règles numériques et catégorielles → réponse 400 explicite au moindre écart. » Cellule 3 (.card) : icône database, titre h3 « Mémoire SQLite » — « Table predictions (payload, probabilité, version du modèle) · table drift_checks (analyses archivées). » Cellule 4 (.card) : icône dashboard, titre h3 « Dashboard Next.js » — « 5 onglets : Vue d'ensemble · Métriques · Pipeline · Prédiction · Drift — branché sur l'API via un proxy. » Cellule 5 (grande, .card, fond légèrement plus sombre --bg-soft, simule un terminal) : titre h3 « Réponse de l'API » puis bloc code font-num --fs-small coloré : { \"prediction\": \"FRAUDE\", \"fraud_probability\": 0.87, \"threshold\": 0.20, \"model_version\": \"v1.3\" } — clés en --muted, valeurs « FRAUDE » et 0.87 en --danger, « threshold » et 0.20 en --accent, « model_version » en --ok."
+    },
+    {
+      "title": "Bilan & perspectives",
+      "layout": "closing",
+      "output_path": "/home/z/my-project/download/slides/slide_10.html",
+      "task_brief": "CONCLUSION. Kicker : « BILAN & PERSPECTIVES ». Titre h1 : « Une boucle MLOps complète, fermée et traçable ». Trois colonnes : Colonne 1 (carte .card-accent, en-tête icône check_circle --ok, titre h3 « Ce qui est acquis ») — 4 puces --fs-small : « Reproductibilité totale : seed fixe, toute la chaîne est rejouable » ; « Qualité bloquante : aucun modèle sous les baselines ne part en production » ; « Boucle fermée : dérive → réentraînement sans intervention humaine » ; « Observabilité : CML, métriques versionnées, SQLite, dashboard temps réel ». Colonne 2 (carte .card, icône warning --danger, titre h3 « Limites assumées ») — 3 puces : « Données synthétiques : le comportement réel reste à confirmer » ; « Un seul algorithme retenu par itération, malgré la comparaison » ; « Pas d'explicabilité individuelle des décisions (SHAP à venir) ». Colonne 3 (carte .card, icône rocket_launch --accent, titre h3 « Perspectives ») — 4 puces : « Explicabilité SHAP par transaction » ; « Résampling avancé comparé à la pondération de classes » ; « Streaming temps réel (Kafka) pour la détection en ligne » ; « Registre multi-modèles et suivi A/B des itérations ». Bandeau final centré en bas : grand texte h2 font-heading « Merci — place aux questions » + ligne --muted --fs-small : « Code source, documentation complète (doc/) et guide de démarrage dans le dépôt — lancement : python scripts/run_pipeline.py --seed 42 »."
+    }
+  ]
+}

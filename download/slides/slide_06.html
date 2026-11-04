@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Qualité &amp; gouvernance — porte bloquante</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
+<style>
+  .h1 { font-family: var(--font-heading); font-size: var(--fs-h1); font-weight: 700; line-height: 1.14; letter-spacing: -0.012em; color: var(--primary); }
+  .h3 { font-family: var(--font-heading); font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; color: var(--primary); }
+  .t-small { font-size: var(--fs-small); line-height: 1.55; }
+  .pastille { width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: var(--accent-soft); flex: none; }
+  .pastille .material-icons { font-size: 21px; color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div data-decor aria-hidden="true" style="position:absolute; top:-260px; right:-180px; width:560px; height:560px; border-radius:50%; background:var(--accent); filter:blur(140px); opacity:0.08; pointer-events:none;"></div>
+
+  <div class="relative h-full flex flex-col" style="padding:54px 60px 50px;">
+
+    <!-- En-tête -->
+    <header>
+      <div class="kicker">Qualité &amp; gouvernance</div>
+      <h1 class="h1" style="margin-top:12px;">Une porte de qualité bloquante avant tout déploiement</h1>
+    </header>
+
+    <!-- Rangée des 3 critères bloquants -->
+    <div class="grid grid-cols-3" style="gap:20px; margin-top:28px;">
+      <div class="card" style="padding:22px 24px;">
+        <div class="flex items-center" style="gap:11px;">
+          <i class="material-icons" style="font-size:23px; color:var(--ok);">check_circle</i>
+          <div class="h3">Rappel fraude</div>
+        </div>
+        <div class="flex items-baseline flex-wrap" style="gap:10px; margin-top:16px;">
+          <span class="num t-small" style="color:var(--muted);">exigé ≥ 0,85</span>
+          <span class="num" style="font-size:15px; color:var(--muted);">→</span>
+          <span class="num" style="font-size:27px; font-weight:700; color:var(--ok); letter-spacing:-0.02em;">obtenu 0,939 ✓</span>
+        </div>
+      </div>
+
+      <div class="card" style="padding:22px 24px;">
+        <div class="flex items-center" style="gap:11px;">
+          <i class="material-icons" style="font-size:23px; color:var(--ok);">check_circle</i>
+          <div class="h3">F1 fraude</div>
+        </div>
+        <div class="flex items-baseline flex-wrap" style="gap:10px; margin-top:16px;">
+          <span class="num t-small" style="color:var(--muted);">exigé ≥ 0,80</span>
+          <span class="num" style="font-size:15px; color:var(--muted);">→</span>
+          <span class="num" style="font-size:27px; font-weight:700; color:var(--ok); letter-spacing:-0.02em;">obtenu 0,849 ✓</span>
+        </div>
+      </div>
+
+      <div class="card" style="padding:22px 24px;">
+        <div class="flex items-center" style="gap:11px;">
+          <i class="material-icons" style="font-size:23px; color:var(--ok);">check_circle</i>
+          <div class="h3">Précision fraude</div>
+        </div>
+        <div class="flex items-baseline flex-wrap" style="gap:10px; margin-top:16px;">
+          <span class="num t-small" style="color:var(--muted);">exigé ≥ 0,55</span>
+          <span class="num" style="font-size:15px; color:var(--muted);">→</span>
+          <span class="num" style="font-size:27px; font-weight:700; color:var(--ok); letter-spacing:-0.02em;">obtenu 0,775 ✓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bandeau d'alerte -->
+    <div class="flex items-center" style="margin-top:22px; background:var(--danger-soft); border:1px solid rgba(248,113,113,0.28); border-left:3px solid var(--danger); border-radius:12px; padding:16px 22px; gap:16px;">
+      <i class="material-icons" style="font-size:26px; color:var(--danger); flex:none;">block</i>
+      <p class="t-small" style="margin:0; color:var(--primary);"><strong>Un seul critère manqué → le pipeline échoue.</strong> <span style="color:var(--muted);">Aucune image Docker n'est construite, rien ne part en production.</span></p>
+    </div>
+
+    <!-- Gouvernance : 3 cartes -->
+    <div class="grid grid-cols-3 flex-1" style="gap:20px; margin-top:22px; min-height:0;">
+      <div class="card flex flex-col justify-center" style="padding:24px;">
+        <div class="flex items-center" style="gap:13px;">
+          <div class="pastille"><i class="material-icons">description</i></div>
+          <div class="h3">Rapport CML automatique</div>
+        </div>
+        <p class="t-small" style="margin:14px 0 0; color:var(--muted);">Chaque pull request reçoit métriques clés, matrice de confusion, courbes ROC &amp; précision-rappel et importance des variables.</p>
+      </div>
+
+      <div class="card flex flex-col justify-center" style="padding:24px;">
+        <div class="flex items-center" style="gap:13px;">
+          <div class="pastille"><i class="material-icons">verified</i></div>
+          <div class="h3"><span class="num" style="color:var(--accent);">24</span> tests pytest</div>
+        </div>
+        <p class="t-small" style="margin:14px 0 0; color:var(--muted);">Validation des entrées, optimisation du seuil, détection de drift, API Flask : la suite entière doit passer avant l'entraînement.</p>
+      </div>
+
+      <div class="card flex flex-col justify-center" style="padding:24px;">
+        <div class="flex items-center" style="gap:13px;">
+          <div class="pastille"><i class="material-icons">inventory_2</i></div>
+          <div class="h3">Traçabilité totale</div>
+        </div>
+        <p class="t-small" style="margin:14px 0 0; color:var(--muted);"><span class="num" style="color:var(--primary);">models/</span>, <span class="num" style="color:var(--primary);">metrics/</span>, <span class="num" style="color:var(--primary);">data/</span> et <span class="num" style="color:var(--primary);">reports/</span> versionnés à chaque itération — registre consultable : <span class="num" style="color:var(--accent);">v1.1 → v1.2 → v1.3</span>, toutes validées.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

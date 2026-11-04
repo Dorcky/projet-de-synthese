@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Bilan &amp; perspectives</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
+<style>
+  .h1 { font-family: var(--font-heading); font-size: var(--fs-h1); font-weight: 700; line-height: 1.14; letter-spacing: -0.012em; color: var(--primary); }
+  .h2 { font-family: var(--font-heading); font-size: 30px; font-weight: 700; line-height: 1.2; color: var(--primary); }
+  .h3 { font-family: var(--font-heading); font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; color: var(--primary); }
+  .t-small { font-size: var(--fs-small); line-height: 1.55; }
+  ul.puces { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  ul.puces li { display: flex; gap: 11px; }
+  .puce-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 7px; flex: none; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div data-decor aria-hidden="true" style="position:absolute; top:-260px; right:-180px; width:560px; height:560px; border-radius:50%; background:var(--accent); filter:blur(140px); opacity:0.08; pointer-events:none;"></div>
+
+  <div class="relative h-full flex flex-col" style="padding:54px 60px 44px;">
+
+    <!-- En-tête -->
+    <header>
+      <div class="kicker">Bilan &amp; perspectives</div>
+      <h1 class="h1" style="margin-top:12px;">Une boucle MLOps complète, fermée et traçable</h1>
+    </header>
+
+    <!-- Trois colonnes -->
+    <div class="grid grid-cols-3 flex-1" style="gap:20px; margin-top:26px; min-height:0;">
+
+      <!-- Ce qui est acquis -->
+      <div class="card-accent flex flex-col" style="padding:24px;">
+        <div class="flex items-center" style="gap:12px;">
+          <i class="material-icons" style="font-size:24px; color:var(--ok);">check_circle</i>
+          <div class="h3">Ce qui est acquis</div>
+        </div>
+        <div class="divider" style="margin-top:15px;"></div>
+        <ul class="puces flex-1 justify-center" style="padding-top:14px;">
+          <li><span class="puce-dot" style="background:var(--ok);"></span><span class="t-small" style="color:var(--muted);"><span style="color:var(--primary); font-weight:600;">Reproductibilité totale :</span> seed fixe, toute la chaîne est rejouable</span></li>
+          <li><span class="puce-dot" style="background:var(--ok);"></span><span class="t-small" style="color:var(--muted);"><span style="color:var(--primary); font-weight:600;">Qualité bloquante :</span> aucun modèle sous les baselines ne part en production</span></li>
+          <li><span class="puce-dot" style="background:var(--ok);"></span><span class="t-small" style="color:var(--muted);"><span style="color:var(--primary); font-weight:600;">Boucle fermée :</span> dérive → réentraînement sans intervention humaine</span></li>
+          <li><span class="puce-dot" style="background:var(--ok);"></span><span class="t-small" style="color:var(--muted);"><span style="color:var(--primary); font-weight:600;">Observabilité :</span> CML, métriques versionnées, SQLite, dashboard temps réel</span></li>
+        </ul>
+      </div>
+
+      <!-- Limites assumées -->
+      <div class="card flex flex-col" style="padding:24px;">
+        <div class="flex items-center" style="gap:12px;">
+          <i class="material-icons" style="font-size:24px; color:var(--danger);">warning</i>
+          <div class="h3">Limites assumées</div>
+        </div>
+        <div class="divider" style="margin-top:15px;"></div>
+        <ul class="puces flex-1 justify-center" style="padding-top:14px;">
+          <li><span class="puce-dot" style="background:var(--danger);"></span><span class="t-small" style="color:var(--muted);"><span style="color:var(--primary); font-weight:600;">Données synthétiques :</span> le comportement réel reste à confirmer</span></li>
+          <li><span class="puce-dot" style="background:var(--danger);"></span><span class="t-small" style="color:var(--muted);"><span style="color:var(--primary); font-weight:600;">Un seul algorithme</span> retenu par itération, malgré la comparaison</span></li>
+          <li><span class="puce-dot" style="background:var(--danger);"></span><span class="t-small" style="color:var(--muted);"><span style="color:var(--primary); font-weight:600;">Pas d'explicabilité individuelle</span> des décisions (SHAP à venir)</span></li>
+        </ul>
+      </div>
+
+      <!-- Perspectives -->
+      <div class="card flex flex-col" style="padding:24px;">
+        <div class="flex items-center" style="gap:12px;">
+          <i class="material-icons" style="font-size:24px; color:var(--accent);">rocket_launch</i>
+          <div class="h3">Perspectives</div>
+        </div>
+        <div class="divider" style="margin-top:15px;"></div>
+        <ul class="puces flex-1 justify-center" style="padding-top:14px;">
+          <li><span class="puce-dot" style="background:var(--accent);"></span><span class="t-small" style="color:var(--muted);"><span style="color:var(--primary); font-weight:600;">Explicabilité SHAP</span> par transaction</span></li>
+          <li><span class="puce-dot" style="background:var(--accent);"></span><span class="t-small" style="color:var(--muted);"><span style="color:var(--primary); font-weight:600;">Résampling avancé</span> comparé à la pondération de classes</span></li>
+          <li><span class="puce-dot" style="background:var(--accent);"></span><span class="t-small" style="color:var(--muted);"><span style="color:var(--primary); font-weight:600;">Streaming temps réel</span> (Kafka) pour la détection en ligne</span></li>
+          <li><span class="puce-dot" style="background:var(--accent);"></span><span class="t-small" style="color:var(--muted);"><span style="color:var(--primary); font-weight:600;">Registre multi-modèles</span> et suivi A/B des itérations</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bandeau final -->
+    <div style="margin-top:26px; text-align:center;">
+      <div class="accent-bar" style="margin:0 auto;"></div>
+      <div class="h2" style="margin-top:14px;">Merci — place aux questions</div>
+      <p class="t-small" style="margin:9px 0 0; color:var(--muted);">Code source, documentation complète <span class="num" style="color:var(--primary);">(doc/)</span> et guide de démarrage dans le dépôt — lancement : <span class="num" style="color:var(--accent);">python scripts/run_pipeline.py --seed 42</span></p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>Résultats v1.3</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .wrap{height:100%;display:flex;flex-direction:column;padding:56px 64px 52px;}
+  .title{font-family:var(--font-heading);font-size:var(--fs-h1);line-height:1.2;font-weight:700;letter-spacing:-0.01em;color:var(--primary);margin:12px 0 0;}
+  .title .hl{font-family:var(--font-num);color:var(--accent);}
+  .body{flex:1;margin-top:20px;display:flex;gap:20px;min-height:0;}
+  .left{flex:0 0 55%;min-width:0;display:flex;flex-direction:column;gap:14px;}
+  .stats-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;min-height:0;}
+  .scard{padding:18px 22px;display:flex;flex-direction:column;justify-content:center;min-height:0;}
+  .sv{font-family:var(--font-num);font-size:44px;font-weight:700;color:var(--accent);line-height:1;white-space:nowrap;}
+  .sl{margin-top:10px;font-size:var(--fs-small);color:var(--muted);line-height:1.45;}
+  .lecture{background:var(--ok-soft);border:1px solid rgba(52,211,153,0.35);border-radius:14px;padding:14px 20px;font-size:var(--fs-small);line-height:1.55;color:var(--primary);flex:none;}
+  .right{flex:1;min-width:0;display:flex;}
+  .mxcard{flex:1;display:flex;flex-direction:column;padding:20px 22px;min-height:0;}
+  .mxcard h3{margin:0;font-family:var(--font-heading);font-size:var(--fs-h3);font-weight:600;color:var(--primary);}
+  .mx{flex:1;margin-top:14px;display:grid;grid-template-columns:96px 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:10px;min-height:0;}
+  .mx .hd{align-self:end;text-align:center;font-family:var(--font-num);font-size:10.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);padding-bottom:2px;}
+  .mx .rl{align-self:center;text-align:right;font-size:12px;font-weight:600;color:var(--muted);line-height:1.3;}
+  .cell{border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:0;}
+  .cell .v{font-family:var(--font-num);font-size:29px;font-weight:700;line-height:1;}
+  .cell .lg{font-size:var(--fs-micro);color:var(--muted);}
+  .cell.ok{background:var(--ok-soft);}
+  .cell.ok .v{color:var(--ok);}
+  .cell.bad{background:var(--danger-soft);}
+  .cell.bad .v{color:var(--danger);}
+  .note{margin-top:14px;padding-top:11px;border-top:1px solid var(--border);font-family:var(--font-num);font-size:10.5px;color:var(--muted);line-height:1.5;flex:none;}
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="wrap">
+    <span class="kicker">RÉSULTATS · JEU DE TEST — 9&nbsp;018 TRANSACTIONS</span>
+    <h1 class="title"><span class="num">v1.3</span> — RandomForest intercepte <span class="hl">94&nbsp;%</span> des fraudes</h1>
+    <div class="body">
+      <div class="left">
+        <div class="stats-grid">
+          <div class="scard card">
+            <div class="sv">93,9&nbsp;%</div>
+            <div class="sl">Rappel fraude (66 fraudes, 62 interceptées)</div>
+          </div>
+          <div class="scard card">
+            <div class="sv">77,5&nbsp;%</div>
+            <div class="sl">Précision fraude</div>
+          </div>
+          <div class="scard card">
+            <div class="sv">84,9&nbsp;%</div>
+            <div class="sl">F1 score (classe fraude)</div>
+          </div>
+          <div class="scard card">
+            <div class="sv">0,970</div>
+            <div class="sl">ROC-AUC</div>
+          </div>
+        </div>
+        <div class="lecture"><strong>Lecture :</strong> 4 fraudes seulement passent inaperçues sur 66 — et 18 fausses alertes sur 8&nbsp;952 transactions légitimes, soit 0,2&nbsp;% de perturbation client. Exactitude globale : <strong>99,76&nbsp;%</strong>.</div>
+      </div>
+      <div class="right">
+        <div class="mxcard card">
+          <h3>Matrice de confusion</h3>
+          <div class="mx">
+            <div></div>
+            <div class="hd">Prédit légitime</div>
+            <div class="hd">Prédit fraude</div>
+            <div class="rl">Réel légitime</div>
+            <div class="cell ok"><span class="v">8&nbsp;934</span><span class="lg">vrais négatifs</span></div>
+            <div class="cell bad"><span class="v">18</span><span class="lg">fausses alertes</span></div>
+            <div class="rl">Réel fraude</div>
+            <div class="cell bad"><span class="v">4</span><span class="lg">fraudes manquées</span></div>
+            <div class="cell ok"><span class="v">62</span><span class="lg">fraudes détectées</span></div>
+          </div>
+          <div class="note">Seuil 0,20 appliqué aux probabilités du modèle · average precision 0,676</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

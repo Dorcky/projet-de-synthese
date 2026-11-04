@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>CI/CD — deux workflows GitHub Actions</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
+<style>
+  .h1 { font-family: var(--font-heading); font-size: var(--fs-h1); font-weight: 700; line-height: 1.14; letter-spacing: -0.012em; color: var(--primary); }
+  .h2 { font-family: var(--font-heading); font-size: var(--fs-h2); font-weight: 600; line-height: 1.2; color: var(--primary); }
+  .t-small { font-size: var(--fs-small); line-height: 1.5; }
+  .pastille { width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: var(--accent-soft); flex: none; }
+  .pastille .material-icons { font-size: 21px; color: var(--accent); }
+  .step { display: flex; align-items: center; gap: 14px; }
+  .step + .step { border-top: 1px solid var(--border); }
+  .step-no { font-family: var(--font-num); font-size: var(--fs-small); font-weight: 700; color: var(--accent); width: 26px; flex: none; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div data-decor aria-hidden="true" style="position:absolute; top:-260px; right:-180px; width:560px; height:560px; border-radius:50%; background:var(--accent); filter:blur(140px); opacity:0.08; pointer-events:none;"></div>
+
+  <div class="relative h-full flex flex-col" style="padding:54px 60px 46px;">
+
+    <!-- En-tête -->
+    <header>
+      <div class="kicker">Intégration &amp; déploiement continus</div>
+      <h1 class="h1" style="margin-top:12px;">Deux workflows GitHub Actions orchestrent le cycle</h1>
+    </header>
+
+    <!-- Deux colonnes workflow -->
+    <div class="grid grid-cols-2 flex-1" style="gap:20px; margin-top:26px; min-height:0;">
+
+      <!-- ci-cd.yml -->
+      <div class="card-accent flex flex-col" style="padding:22px 26px;">
+        <div class="flex items-center" style="gap:13px;">
+          <div class="pastille"><i class="material-icons">all_inclusive</i></div>
+          <div class="h2"><span class="num" style="color:var(--accent);">ci-cd.yml</span> — à chaque push / PR</div>
+        </div>
+        <div class="divider" style="margin-top:16px;"></div>
+        <div class="flex-1 flex flex-col justify-center" style="min-height:0;">
+          <div class="step" style="padding:10px 0;">
+            <span class="step-no">01</span>
+            <p class="t-small" style="margin:0; color:var(--muted);"><span style="color:var(--primary); font-weight:600;">tests pytest</span> — 24 tests verts exigés</p>
+          </div>
+          <div class="step" style="padding:10px 0;">
+            <span class="step-no">02</span>
+            <p class="t-small" style="margin:0; color:var(--muted);"><span class="num" style="color:var(--primary); font-weight:600;">run_pipeline --seed 42</span> — données, entraînement, évaluation</p>
+          </div>
+          <div class="step" style="padding:10px 0;">
+            <span class="step-no">03</span>
+            <p class="t-small" style="margin:0; color:var(--muted);"><span style="color:var(--primary); font-weight:600;">porte de qualité</span> — baselines bloquantes</p>
+          </div>
+          <div class="step" style="padding:10px 0;">
+            <span class="step-no">04</span>
+            <p class="t-small" style="margin:0; color:var(--muted);"><span style="color:var(--primary); font-weight:600;">rapport CML</span> — publié dans la PR</p>
+          </div>
+          <div class="step" style="padding:10px 0;">
+            <span class="step-no">05</span>
+            <p class="t-small" style="margin:0; color:var(--muted);"><span style="color:var(--primary); font-weight:600;">build image Docker</span></p>
+          </div>
+          <div class="step" style="padding:10px 0;">
+            <span class="step-no">06</span>
+            <p class="t-small" style="margin:0; color:var(--muted);"><span style="color:var(--primary); font-weight:600;">push GHCR</span> — image versionnée</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- cd-monitor.yml -->
+      <div class="card flex flex-col" style="padding:22px 26px;">
+        <div class="flex items-center" style="gap:13px;">
+          <div class="pastille" style="background:var(--surface-2);"><i class="material-icons" style="color:var(--muted);">schedule</i></div>
+          <div class="h2"><span class="num" style="color:var(--primary);">cd-monitor.yml</span> — chaque nuit (cron)</div>
+        </div>
+        <div class="divider" style="margin-top:16px;"></div>
+        <div class="flex-1 flex flex-col justify-center" style="min-height:0;">
+          <div class="step" style="padding:15px 0;">
+            <span class="step-no">01</span>
+            <p class="t-small" style="margin:0; color:var(--muted);"><span class="num" style="color:var(--primary); font-weight:600;">check_drift</span> — PSI, KS, TV sur les données live</p>
+          </div>
+          <div class="step" style="padding:15px 0;">
+            <span class="step-no">02</span>
+            <p class="t-small" style="margin:0; color:var(--muted);"><span style="color:var(--primary); font-weight:600;">code de sortie 2</span> si dérive confirmée</p>
+          </div>
+          <div class="step" style="padding:15px 0;">
+            <span class="step-no">03</span>
+            <p class="t-small" style="margin:0; color:var(--muted);"><span class="num" style="color:var(--primary); font-weight:600;">gh workflow run ci-cd.yml</span> — déclenchement automatique</p>
+          </div>
+          <div class="step" style="padding:15px 0;">
+            <span class="step-no">04</span>
+            <p class="t-small" style="margin:0; color:var(--muted);"><span style="color:var(--primary); font-weight:600;">nouveau modèle entraîné</span>, validé et déployé</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bandeau image de production -->
+    <div class="card flex items-center" style="margin-top:20px; padding:16px 24px; gap:16px;">
+      <i class="material-icons" style="font-size:26px; color:var(--accent); flex:none;">dns</i>
+      <p class="t-small" style="margin:0; color:var(--muted);"><span style="color:var(--primary); font-weight:600;">Image de production :</span> conteneur non-root · volume <span class="num" style="color:var(--primary);">/data</span> pour modèles &amp; SQLite · <span class="num" style="color:var(--primary);">HEALTHCHECK</span> intégré · Gunicorn en frontal.</p>
+    </div>
+
+    <p class="t-small" style="margin:14px 0 0; text-align:center; color:var(--muted);">Aucune intervention manuelle entre le push Git et l'image publiée sur le registre.</p>
+
+  </div>
+</div>
+</body>
+</html>

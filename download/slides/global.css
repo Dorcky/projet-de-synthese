@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+:root {
+  /* ── Palette « fintech security » ─────────────────────────── */
+  --bg: #0D1117;
+  --bg-soft: #121922;
+  --surface: #17212C;
+  --surface-2: #1D2936;
+  --border: rgba(148, 166, 186, 0.16);
+  --border-accent: rgba(245, 166, 35, 0.38);
+  --primary: #F0F4F8;
+  --muted: #96A4B3;
+  --accent: #F5A623;
+  --accent-soft: rgba(245, 166, 35, 0.12);
+  --ok: #34D399;
+  --ok-soft: rgba(52, 211, 153, 0.12);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+
+  /* ── Typographie (tokens uniquement) ──────────────────────── */
+  --font-heading: 'Space Grotesk', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-num: 'JetBrains Mono', monospace;
+
+  --fs-display: 58px;
+  --fs-h1: 38px;
+  --fs-h2: 25px;
+  --fs-h3: 17px;
+  --fs-body: 14.5px;
+  --fs-small: 12.5px;
+  --fs-micro: 10.5px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+body {
+  font-family: var(--font-body);
+  color: var(--primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Canvas de slide 1280×720 ──────────────────────────────── */
+.slide {
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  position: relative;
+  background: var(--bg);
+}
+
+/* ── Éléments réutilisables ────────────────────────────────── */
+.kicker {
+  font-family: var(--font-num);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.card-accent {
+  background: linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
+  border: 1px solid var(--border-accent);
+  border-radius: 14px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  padding: 5px 13px;
+  font-size: var(--fs-small);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+.accent-bar { width: 46px; height: 4px; border-radius: 2px; background: var(--accent); }
+
+.divider { height: 1px; background: var(--border); width: 100%; }
+
+.hidden { display: none; }

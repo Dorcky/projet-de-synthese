@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>Méthodologie d’entraînement</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .wrap{height:100%;display:flex;flex-direction:column;padding:56px 64px 52px;}
+  .title{font-family:var(--font-heading);font-size:var(--fs-h1);line-height:1.2;font-weight:700;letter-spacing:-0.01em;color:var(--primary);margin:12px 0 0;}
+  .cols{flex:1;margin-top:20px;display:flex;gap:20px;min-height:0;}
+  .mcard{flex:1;position:relative;display:flex;flex-direction:column;padding:22px 26px;min-width:0;}
+  .badge{position:absolute;top:18px;right:18px;font-family:var(--font-num);font-size:10px;font-weight:700;letter-spacing:0.16em;padding:5px 11px;border-radius:999px;}
+  .badge.sel{color:var(--ok);background:var(--ok-soft);border:1px solid rgba(52,211,153,0.4);}
+  .badge.cand{color:var(--muted);background:var(--surface-2);border:1px solid var(--border);}
+  .mcard h2{margin:0;font-family:var(--font-heading);font-size:var(--fs-h2);font-weight:700;color:var(--primary);}
+  .rows{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin-top:8px;}
+  .row{font-size:var(--fs-small);line-height:1.5;color:var(--muted);}
+  .row.config{font-family:var(--font-num);font-size:12px;color:var(--primary);}
+  .row.metrics{font-family:var(--font-num);font-size:13.5px;}
+  .metrics .lab{color:var(--muted);}
+  .metrics .val{font-weight:700;}
+  .verdict{display:inline-flex;align-items:baseline;gap:7px;align-self:flex-start;border-radius:9px;padding:7px 13px;font-size:12px;line-height:1.4;}
+  .verdict.keep{background:var(--accent-soft);border:1px solid var(--border-accent);color:var(--muted);}
+  .verdict.keep b{font-family:var(--font-num);color:var(--accent);font-weight:700;}
+  .verdict.out{background:var(--bg-soft);border:1px dashed var(--border);color:var(--muted);font-style:italic;}
+  .banner{margin-top:18px;background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:12px;padding:16px 22px;flex:none;}
+  .banner h3{margin:0;font-family:var(--font-heading);font-size:var(--fs-h3);font-weight:600;color:var(--primary);}
+  .banner p{margin:7px 0 0;font-size:var(--fs-small);line-height:1.55;color:var(--muted);}
+  .banner p .hl{font-family:var(--font-num);color:var(--accent);font-weight:600;}
+  .footer-line{margin-top:14px;font-family:var(--font-num);font-size:12px;color:var(--muted);flex:none;}
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="wrap">
+    <span class="kicker">MÉTHODOLOGIE D’ENTRAÎNEMENT</span>
+    <h1 class="title">Deux modèles comparés, un arbitrage par le seuil</h1>
+    <div class="cols">
+      <div class="mcard card-accent">
+        <span class="badge sel">SÉLECTIONNÉ</span>
+        <h2>RandomForest</h2>
+        <div class="rows">
+          <div class="row config">300 arbres · min_samples_leaf 2 · class_weight = balanced</div>
+          <div class="row metrics"><span class="lab">F1 validation :</span> <span class="val" style="color:var(--accent);">0,861</span> <span class="lab">· ROC-AUC :</span> <span class="val" style="color:var(--accent);">0,955</span></div>
+          <div class="row">Robuste, peu de réglages, importance des variables native.</div>
+          <div class="verdict keep">Seuil retenu : <b>0,20</b></div>
+        </div>
+      </div>
+      <div class="mcard card">
+        <span class="badge cand">CANDIDAT</span>
+        <h2>XGBoost</h2>
+        <div class="rows">
+          <div class="row config">scale_pos_weight ≈ 135 · learning_rate 0,08 · max_depth 5</div>
+          <div class="row metrics"><span class="lab">F1 validation :</span> <span class="val" style="color:var(--primary);">0,853</span> <span class="lab">· ROC-AUC :</span> <span class="val" style="color:var(--primary);">0,950</span></div>
+          <div class="row">Très performant mais plus sensible au surapprentissage.</div>
+          <div class="verdict out">Écarté au profit du F1 validation supérieur</div>
+        </div>
+      </div>
+    </div>
+    <div class="banner">
+      <h3>Optimisation du seuil de décision</h3>
+      <p>On balaie tous les seuils sur la validation et l’on retient celui qui maximise le F1 sous contrainte de rappel ≥&nbsp;0,85. <span class="hl">v1.3 → seuil = 0,20</span>. SMOTE a été écarté : générer des fraudes artificielles déformait les distributions ; la pondération de classes fait le même travail sans fabriquer d’exemples.</p>
+    </div>
+    <div class="footer-line">60&nbsp;120 transactions → 42&nbsp;084 train / 9&nbsp;018 validation / 9&nbsp;018 test (stratifié, seed 42) · 22 variables après encodage one-hot</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>Le problème — classes déséquilibrées</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .wrap{height:100%;display:flex;gap:36px;padding:56px 64px;}
+  .col-left{flex:1 1 58%;min-width:0;display:flex;flex-direction:column;}
+  .col-right{flex:1 1 42%;min-width:0;display:flex;flex-direction:column;gap:16px;}
+  .title{font-family:var(--font-heading);font-size:var(--fs-h1);line-height:1.18;font-weight:700;letter-spacing:-0.01em;color:var(--primary);margin:14px 0 0;}
+  .chapeau{margin:18px 0 0;font-size:var(--fs-body);line-height:1.62;color:var(--muted);max-width:660px;}
+  .blocks{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin-top:10px;}
+  .blk{display:flex;gap:18px;align-items:flex-start;}
+  .pill{flex:none;width:48px;height:48px;border-radius:13px;background:var(--accent-soft);border:1px solid rgba(245,166,35,0.25);display:flex;align-items:center;justify-content:center;}
+  .pill .material-icons{font-size:24px;color:var(--accent);}
+  .blk h3{font-family:var(--font-heading);font-size:var(--fs-h3);font-weight:600;color:var(--primary);margin:0;line-height:1.3;}
+  .blk p{margin:6px 0 0;font-size:var(--fs-small);line-height:1.55;color:var(--muted);}
+  .img-card{position:relative;height:286px;overflow:hidden;flex:none;}
+  .img-card img{width:100%;height:100%;object-fit:cover;display:block;}
+  .veil{position:absolute;inset:0;background:linear-gradient(180deg, rgba(13,17,23,0.06) 0%, rgba(13,17,23,0.44) 100%);}
+  .stats-card{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:10px 22px;min-height:0;}
+  .srow{display:flex;align-items:center;gap:14px;padding:8px 0;}
+  .srow + .srow{border-top:1px solid var(--border);}
+  .sv{flex:none;min-width:98px;font-family:var(--font-num);font-size:20px;font-weight:700;color:var(--accent);line-height:1.1;}
+  .sl{font-size:var(--fs-small);color:var(--muted);line-height:1.45;}
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="wrap">
+    <div class="col-left">
+      <span class="kicker">CONTEXTE &amp; ENJEUX</span>
+      <h1 class="title">Trouver 66 fraudes<br>parmi 9&nbsp;018 transactions</h1>
+      <p class="chapeau">La fraude représente à peine 0,74&nbsp;% des transactions. Un modèle naïf qui répondrait «&nbsp;légitime&nbsp;» à tout atteindrait 99,3&nbsp;% d’exactitude… sans attraper un seul fraudeur.</p>
+      <div class="blocks">
+        <div class="blk">
+          <div class="pill"><i class="material-icons">balance</i></div>
+          <div>
+            <h3>Déséquilibre extrême</h3>
+            <p>L’accuracy est trompeuse : le vrai duel se joue sur le rappel et le F1 de la classe fraude.</p>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="pill"><i class="material-icons">payments</i></div>
+          <div>
+            <h3>Coût asymétrique</h3>
+            <p>Chaque fraude manquée coûte cher ; chaque faux positif bloque un client légitime et fatigue les analystes.</p>
+          </div>
+        </div>
+        <div class="blk">
+          <div class="pill"><i class="material-icons">trending_down</i></div>
+          <div>
+            <h3>Des modèles qui périment</h3>
+            <p>Les schémas de fraude évoluent sans cesse : sans surveillance, la performance se dégrade en silence.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-right">
+      <div class="img-card card">
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6753c01d06fd.jpeg" alt="Terminal de paiement sans contact (NFC)">
+        <div class="veil" data-decor aria-hidden="true"></div>
+      </div>
+      <div class="stats-card card-accent">
+        <div class="srow"><span class="sv">60&nbsp;120</span><span class="sl">transactions générées</span></div>
+        <div class="srow"><span class="sv">0,74&nbsp;%</span><span class="sl">taux de fraude</span></div>
+        <div class="srow"><span class="sv">12</span><span class="sl">caractéristiques (10 numériques + 2 catégorielles)</span></div>
+        <div class="srow"><span class="sv">66</span><span class="sl">fraudes dans le jeu de test</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

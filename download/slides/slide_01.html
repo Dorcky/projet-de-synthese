@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>Couverture — Détection de fraude par carte bancaire</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  .cover-media{position:absolute;inset:0;z-index:0;}
+  .cover-media img{width:100%;height:100%;object-fit:cover;display:block;}
+  .cover-scrim{position:absolute;inset:0;background:linear-gradient(90deg, rgba(13,17,23,0.97) 0%, rgba(13,17,23,0.82) 55%, rgba(13,17,23,0.55) 100%);}
+  .cover-content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:56px 64px 52px;}
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+  .badge-iter{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--border-accent);background:rgba(245,166,35,0.10);border-radius:999px;padding:8px 16px;font-family:var(--font-num);font-size:var(--fs-micro);font-weight:600;letter-spacing:0.06em;color:var(--accent);white-space:nowrap;}
+  .badge-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;}
+  .hero{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:780px;}
+  .hero-title{font-family:var(--font-heading);font-size:var(--fs-display);line-height:1.08;font-weight:700;letter-spacing:-0.015em;color:var(--primary);margin:22px 0 0;}
+  .hero-title .hl{color:var(--accent);}
+  .hero-sub{margin:22px 0 0;max-width:640px;font-size:var(--fs-h3);line-height:1.62;color:var(--muted);font-weight:400;}
+  .stats-row{display:flex;align-items:stretch;margin-top:6px;}
+  .stat{padding-right:40px;}
+  .stat + .stat{padding-left:40px;border-left:1px solid rgba(150,164,179,0.28);}
+  .stat-value{font-family:var(--font-num);font-size:30px;font-weight:700;color:var(--accent);line-height:1;white-space:nowrap;}
+  .stat-label{margin-top:9px;font-size:var(--fs-small);color:var(--muted);letter-spacing:0.01em;}
+  .chips-row{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tech-chip{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;background:rgba(18,25,34,0.88);padding:6px 14px;font-family:var(--font-num);font-size:11.5px;font-weight:500;color:var(--muted);white-space:nowrap;}
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="cover-media">
+    <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/63b5e1e12015.jpg" alt="Cadenas holographique lumineux sur circuits imprimés">
+    <div class="cover-scrim" data-decor aria-hidden="true"></div>
+  </div>
+  <div class="cover-content">
+    <div class="top-row">
+      <span class="kicker">PROJET MLOPS · SÉCURITÉ DES PAIEMENTS</span>
+      <span class="badge-iter"><span class="badge-dot" data-decor aria-hidden="true"></span>Itération en production : v1.3 · seuil 0,20</span>
+    </div>
+    <div class="hero">
+      <div class="accent-bar" data-decor aria-hidden="true"></div>
+      <h1 class="hero-title">Détection de <span class="hl">fraude</span><br>par carte bancaire</h1>
+      <p class="hero-sub">Un pipeline MLOps de bout en bout : de la donnée synthétique au modèle surveillé en production — entraînement reproductible, porte de qualité bloquante, déploiement Docker et réentraînement automatique sur dérive.</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-value">93,9&nbsp;%</div><div class="stat-label">rappel fraude</div></div>
+      <div class="stat"><div class="stat-value">0,970</div><div class="stat-label">ROC-AUC</div></div>
+      <div class="stat"><div class="stat-value">60&nbsp;120</div><div class="stat-label">transactions</div></div>
+      <div class="stat"><div class="stat-value">24</div><div class="stat-label">tests automatisés</div></div>
+    </div>
+    <div class="chips-row">
+      <span class="tech-chip">Python 3.11</span>
+      <span class="tech-chip">scikit-learn</span>
+      <span class="tech-chip">XGBoost</span>
+      <span class="tech-chip">Flask</span>
+      <span class="tech-chip">Docker</span>
+      <span class="tech-chip">GitHub Actions</span>
+      <span class="tech-chip">CML</span>
+      <span class="tech-chip">SQLite</span>
+      <span class="tech-chip">Next.js</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
