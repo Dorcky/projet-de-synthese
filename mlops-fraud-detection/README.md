@@ -13,6 +13,16 @@ automatique d'un nouveau cycle de déploiement continu (CD).
 [![Docker](https://img.shields.io/badge/Docker-packag%C3%A9-2496ED?logo=docker&logoColor=white)](Dockerfile)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](requirements.txt)
 
+## 📖 Documentation détaillée (`doc/`)
+
+| Document | Contenu |
+|---|---|
+| [`doc/01-presentation-projet.md`](doc/01-presentation-projet.md) | Le projet, son architecture et son cycle de vie MLOps de bout en bout |
+| [`doc/02-interface-utilisateur.md`](doc/02-interface-utilisateur.md) | Mode d'emploi des interfaces (Flask + dashboard), exemples `curl` |
+| [`doc/03-fonctionnalites.md`](doc/03-fonctionnalites.md) | Catalogue des fonctionnalités de l'application et leur utilisation |
+| [`doc/04-methodologie-entrainement.md`](doc/04-methodologie-entrainement.md) | Méthodologie ML : déséquilibre, seuil optimal, baseline, ré-entraînement |
+| [`doc/05-dictionnaire-code.md`](doc/05-dictionnaire-code.md) | **Dictionnaire fonctionnalités → fichiers** (où est implémentée chaque fonctionnalité) |
+
 ---
 
 ## 1. Le défi technique : le déséquilibre des classes
@@ -118,32 +128,94 @@ maximise le F1 sous contrainte de rappel ≥ 0.85 sur le jeu de validation.
 ├── tests/                      # Tests unitaires (pytest)
 ├── models/                     # Artefacts : model_final.joblib, metadata...
 ├── reports/                    # report.md, metrics.json, figures/
+├── doc/                        # Documentation détaillée (cf. tableau ci-dessus)
 ├── Dockerfile                  # Image modèle + Flask (utilisateur non root)
 └── Makefile                    # pipeline / app / test / drift / docker
 ```
 
-## 4. Démarrage rapide
+## 4. Démarrer l'application pas à pas (sans souci)
+
+### Prérequis
+
+- **Python 3.11+** et `pip` ; `git` ; optionnel : `make`, `docker`.
+- ~2 Go de RAM et ~200 Mo d'espace disque (pipeline complet : ~1–2 min).
+
+### Étape 1 — Environnement virtuel + dépendances
 
 ```bash
-# 1. Environnement
-python -m venv .venv && source .venv/bin/activate
+git clone <votre-depot> && cd mlops-fraud-detection
+python -m venv .venv
+source .venv/bin/activate          # Windows : .venv\Scripts\activate
 pip install -r requirements.txt
-
-# 2. Pipeline complet (données → entraînement → rapport CML)
-python scripts/run_pipeline.py
-# Variante : make pipeline  ·  --fast pour un petit jeu de données
-
-# 3. Interface Flask (formulaire + API de prédiction)
-python app/flask_app.py           # http://localhost:5000
-# Variante : make app
-
-# 4. Tests
-pytest tests/ -q
-
-# 5. Surveillance (après quelques prédictions)
-python scripts/check_drift.py         # drift (PSI/KS/TV)
-python scripts/monitor_performance.py # performance sur labels réels
 ```
+
+### Étape 2 — Entraîner le modèle (pipeline complet, une seule commande)
+
+```bash
+python scripts/run_pipeline.py
+# Variantes : make pipeline  ·  python scripts/run_pipeline.py --fast (jeu réduit)
+```
+
+Le script enchaîne **génération des données → préparation → entraînement
+RF & XGBoost → seuil optimal → évaluation sur test → gate de baseline →
+rapport CML + figures**. À la fin vous devez voir :
+
+- `Baseline atteinte : True` (sinon le pipeline échoue volontairement) ;
+- les artefacts : `models/model_final.joblib`, `models/metadata.json`,
+  `reports/report.md`, `reports/metrics.json`, `reports/figures/*.png`.
+
+> ⚠️ **Le modèle doit être entraîné avant de démarrer l'interface** —
+> sans `models/model_final.joblib`, l'app démarre mais refuse les
+> prédictions (503).
+
+### Étape 3 — Lancer l'interface Flask
+
+```bash
+python app/flask_app.py            # ou : make app
+ * Running on http://0.0.0.0:5000
+```
+
+Ouvrez ensuite `http://localhost:5000` : remplissez le formulaire (12
+champs, valeurs d'exemple pré-remplies) et cliquez sur **« Analyser la
+transaction »** — verdict **Légitime / Frauduleuse**, probabilité de fraude
+et seuil appliqué. Chaque prédiction est enregistrée dans `db/fraud_app.db`.
+
+Vérification rapide de l'API :
+
+```bash
+curl http://localhost:5000/health      # {"status":"ok","model_loaded":true,...}
+```
+
+### Étape 4 — (optionnel) Tester la boucle MLOps complète
+
+```bash
+# Injecter du trafic de production simulé (300 transactions)
+curl -X POST http://localhost:5000/api/simulate/live \
+  -H "Content-Type: application/json" -d '{"n":300}'
+
+# Puis du trafic DÉRIVÉ, et constater la détection de drift
+curl -X POST http://localhost:5000/api/simulate/live \
+  -H "Content-Type: application/json" -d '{"n":300,"drift":true}'
+python scripts/check_drift.py          # code 2 = dérive détectée
+
+# Relancer une itération d'entraînement (boucle CD)
+curl -X POST http://localhost:5000/api/retrain
+```
+
+### Étape 5 — Tests et surveillance
+
+```bash
+pytest tests/ -q                       # 24 tests unitaires (ou : make test)
+python scripts/check_drift.py          # drift (PSI/KS/TV)
+python scripts/monitor_performance.py  # performance sur labels réels
+```
+
+### Variables d'environnement
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `PORT` | `5000` | Port d'écoute de l'interface Flask |
+| `FRAUD_DB_PATH` | `db/fraud_app.db` | Chemin de la base SQLite « Data Live » (Docker : `/data/fraud_app.db`) |
 
 ### Docker
 
@@ -155,6 +227,18 @@ curl http://localhost:5000/health
 
 L'image n'est publiée (GHCR) que si le job CI `train-evaluate` réussit :
 **aucun modèle sous la baseline n'est empaqueté ni déployé.**
+
+### Dépannage (FAQ)
+
+| Symptôme | Cause probable | Solution |
+|---|---|---|
+| `« Modèle non chargé »` / 503 sur `/api/predict` | Pipeline jamais exécuté | `python scripts/run_pipeline.py` |
+| Le pipeline échoue avec `Baseline non atteinte` | Modèle sous les seuils (recall/F1/précision) | Comportement normal du gate : relancez (autre `--seed`) ou ajustez `config/config.yaml` |
+| `Address already in use` au démarrage | Port 5000 occupé | `PORT=5001 python app/flask_app.py` |
+| `ModuleNotFoundError: src` | Commande lancée hors de la racine du dépôt | Se placer à la racine (le `venv` activé) |
+| Prédictions refusées 400 | Champ hors bornes / catégorie inconnue | Messages d'erreur détaillés dans la réponse (`details`) |
+| Drift « Statistiques de référence absentes » | `models/reference_stats.json` manquant | Relancer le pipeline |
+| Base « Data Live » perdue en Docker | Volume non monté | Lancer avec `-v fraud-db:/data` |
 
 ## 5. Source des données
 
