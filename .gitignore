@@ -52,3 +52,10 @@ prompt
 server.log
 # Skills directory
 /skills/
+# --- Ajouté automatiquement pour la sécurité du dépôt ---
+venv/
+.venv/
+node_modules/
+.env.local
+__pycache__/
+*.pyc
