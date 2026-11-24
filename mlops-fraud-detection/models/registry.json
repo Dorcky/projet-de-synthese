@@ -29,6 +29,16 @@
       "test_precision": 0.775,
       "test_f1": 0.8493150684931506,
       "validation_passed": true
+    },
+    {
+      "version": "v1.4",
+      "trained_at": "2026-11-19T02:18:19+00:00",
+      "algorithm": "RandomForest",
+      "threshold": 0.2549999999999999,
+      "test_recall": 0.9545454545454546,
+      "test_precision": 0.7241379310344828,
+      "test_f1": 0.8235294117647058,
+      "validation_passed": true
     }
   ]
 }

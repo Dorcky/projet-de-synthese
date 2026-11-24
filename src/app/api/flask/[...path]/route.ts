@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 // Proxy serveur vers le mini-service Flask (modèle de fraude, port 5000).
 // Le navigateur n'appelle que des chemins relatifs /api/flask/*, la
 // redirection vers localhost:5000 se fait côté serveur Next.js.
-const FLASK_BASE = "http://127.0.0.1:5000";
+const FLASK_BASE = process.env.FLASK_API_URL ?? "http://127.0.0.1:5000";
 
 async function proxy(req: NextRequest, path: string[]) {
   const target = `${FLASK_BASE}/${path.join("/")}${req.nextUrl.search}`;

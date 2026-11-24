@@ -1,6 +1,6 @@
 # Rapport CML — Prédicteur de fraude sur cartes bancaires
 
-**Version du modèle :** `v1.3` · **Algorithme :** RandomForest · **Date :** 2026-11-04
+**Version du modèle :** `v1.4` · **Algorithme :** RandomForest · **Date :** 2026-11-19
 
 **Statut de validation :** ✅ **VALIDÉ** — la baseline est atteinte
 
@@ -21,31 +21,31 @@
 
 | Métrique | Seuil minimum | Obtenu (test) | Statut |
 |---|---|---|---|
-| Rappel (classe fraude) | 0.85 | 0.9394 | ✅ |
-| F1-score (classe fraude) | 0.80 | 0.8493 | ✅ |
-| Précision (classe fraude) | 0.55 | 0.7750 | ✅ |
+| Rappel (classe fraude) | 0.85 | 0.9545 | ✅ |
+| F1-score (classe fraude) | 0.80 | 0.8235 | ✅ |
+| Précision (classe fraude) | 0.55 | 0.7241 | ✅ |
 
-> Seuil de décision optimal retenu : **0.20** (recherche sur le jeu de validation : F1 maximisé sous contrainte de rappel).
+> Seuil de décision optimal retenu : **0.25** (recherche sur le jeu de validation : F1 maximisé sous contrainte de rappel).
 
 ## 3. Métriques de classification (jeu de test isolé)
 
 | Métrique | Valeur |
 |---|---|
-| Rappel — fraude (classe 1) | 0.9394 |
-| Précision — fraude (classe 1) | 0.7750 |
-| F1-score — fraude (classe 1) | 0.8493 |
-| F1-score — légitime (classe 0) | 0.9988 |
-| F1 macro | 0.9240 |
-| Exactitude (accuracy) | 0.9976 |
-| ROC-AUC | 0.9701 |
-| Average Precision (PR-AUC) | 0.6758 |
+| Rappel — fraude (classe 1) | 0.9545 |
+| Précision — fraude (classe 1) | 0.7241 |
+| F1-score — fraude (classe 1) | 0.8235 |
+| F1-score — légitime (classe 0) | 0.9985 |
+| F1 macro | 0.9110 |
+| Exactitude (accuracy) | 0.9970 |
+| ROC-AUC | 0.9724 |
+| Average Precision (PR-AUC) | 0.7794 |
 
 ## 4. Matrice de confusion
 
-- **Vrais négatifs (TN)** : 8,934
-- **Faux positifs (FP)** : 18 — transactions légitimes bloquées
-- **Faux négatifs (FN)** : 4 — **fraudes non détectées (erreur la plus coûteuse)**
-- **Vrais positifs (TP)** : 62 — fraudes détectées
+- **Vrais négatifs (TN)** : 8,928
+- **Faux positifs (FP)** : 24 — transactions légitimes bloquées
+- **Faux négatifs (FN)** : 3 — **fraudes non détectées (erreur la plus coûteuse)**
+- **Vrais positifs (TP)** : 63 — fraudes détectées
 
 ![Matrice de confusion](figures/confusion_matrix.png)
 
@@ -53,16 +53,16 @@
 
 | Variable | Importance |
 |---|---|
-| `nb_tx_7d` | 0.2367 |
-| `location_risk_score` | 0.2284 |
-| `nb_tx_24h` | 0.1296 |
-| `ratio_amount_median` | 0.1294 |
-| `account_age_days` | 0.0954 |
-| `time_since_last_tx` | 0.0591 |
-| `distance_from_home` | 0.0448 |
-| `avg_amount_30d` | 0.0203 |
-| `amount` | 0.0181 |
-| `hour` | 0.0179 |
+| `location_risk_score` | 0.2543 |
+| `nb_tx_7d` | 0.2172 |
+| `ratio_amount_median` | 0.1303 |
+| `nb_tx_24h` | 0.1222 |
+| `account_age_days` | 0.0901 |
+| `time_since_last_tx` | 0.0665 |
+| `distance_from_home` | 0.0464 |
+| `avg_amount_30d` | 0.0217 |
+| `hour` | 0.0163 |
+| `amount` | 0.0138 |
 
 ![Importance des variables](figures/feature_importance.png)
 
@@ -74,8 +74,8 @@
 
 | Modèle | Rappel | Précision | F1 | ROC-AUC | Seuil | Sélectionné |
 |---|---|---|---|---|---|---|
-| RandomForest | 0.9254 | 0.8052 | 0.8611 | 0.9553 | 0.20 | ✅ |
-| XGBoost | 0.9104 | 0.8026 | 0.8531 | 0.9505 | 0.28 |  |
+| RandomForest | 0.9104 | 0.8472 | 0.8777 | 0.9679 | 0.25 | ✅ |
+| XGBoost | 0.9104 | 0.8356 | 0.8714 | 0.9570 | 0.09 |  |
 
 ## 8. Conclusion
 

@@ -1,0 +1,21 @@
+cd F:\projet-de-synthese\mlops-fraud-detection
+
+# 1. Créer et activer le venv
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# 2. Installer les dépendances
+pip install -r requirements.txt
+
+# 3. Entraîner le modèle
+python scripts/run_pipeline.py
+# → vérifier "Baseline atteinte : True" avant de continuer
+
+# 4. Lancer Flask sur un port libre (5000 est pris)
+$env:PYTHONPATH="."
+$env:PORT=5001
+python app/flask_app.py
+
+
+demarrer docker
+docker run -d --rm --name fraud-detector -p 5002:5000 -v fraud-db:/data -e FRAUD_DB_PATH=/data/fraud_app.db fraud-detector:latest

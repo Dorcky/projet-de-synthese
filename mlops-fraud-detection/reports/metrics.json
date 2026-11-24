@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-04T14:27:31+00:00",
-  "model_version": "v1.3",
-  "iteration": 3,
+  "generated_at": "2026-11-19T02:18:18+00:00",
+  "model_version": "v1.4",
+  "iteration": 4,
   "best_model": "RandomForest",
-  "threshold": 0.1999999999999999,
+  "threshold": 0.2549999999999999,
   "threshold_strategy": "F1 maximisé sous contrainte de rappel",
   "importance_source": "RandomForest",
   "dataset": {
@@ -23,49 +23,49 @@
   "models_compared": [
     {
       "name": "RandomForest",
-      "threshold": 0.1999999999999999,
+      "threshold": 0.2549999999999999,
       "val_metrics": {
-        "recall": 0.9253731343283582,
-        "precision": 0.8051948051948052,
-        "f1": 0.8611111111111112,
-        "roc_auc": 0.9552839089103695
+        "recall": 0.9104477611940298,
+        "precision": 0.8472222222222222,
+        "f1": 0.8776978417266187,
+        "roc_auc": 0.9678981919805508
       },
       "strategy": "F1 maximisé sous contrainte de rappel",
       "selected": true
     },
     {
       "name": "XGBoost",
-      "threshold": 0.27999999999999986,
+      "threshold": 0.09499999999999997,
       "val_metrics": {
         "recall": 0.9104477611940298,
-        "precision": 0.8026315789473685,
-        "f1": 0.8531468531468531,
-        "roc_auc": 0.9504582994979298
+        "precision": 0.8356164383561644,
+        "f1": 0.8714285714285714,
+        "roc_auc": 0.9570280649039463
       },
       "strategy": "F1 maximisé sous contrainte de rappel",
       "selected": false
     }
   ],
   "test": {
-    "accuracy": 0.9975604346861832,
-    "recall_fraud": 0.9393939393939394,
-    "precision_fraud": 0.775,
-    "f1_fraud": 0.8493150684931506,
-    "recall_legit": 0.9979892761394102,
-    "precision_legit": 0.9995524725889461,
-    "f1_legit": 0.9987702627166014,
-    "f1_macro": 0.924042665604876,
-    "roc_auc": 0.9700989452162375,
-    "average_precision": 0.6757532706316007,
+    "accuracy": 0.9970059880239521,
+    "recall_fraud": 0.9545454545454546,
+    "precision_fraud": 0.7241379310344828,
+    "f1_fraud": 0.8235294117647058,
+    "recall_legit": 0.9973190348525469,
+    "precision_legit": 0.9996640913671482,
+    "f1_legit": 0.9984901862103673,
+    "f1_macro": 0.9110097989875365,
+    "roc_auc": 0.9724278644352371,
+    "average_precision": 0.7793880510227821,
     "confusion_matrix": {
-      "tn": 8934,
-      "fp": 18,
-      "fn": 4,
-      "tp": 62
+      "tn": 8928,
+      "fp": 24,
+      "fn": 3,
+      "tp": 63
     },
-    "fraud_rate_predicted": 0.008871146595697495,
-    "n_false_negatives": 4,
-    "n_false_positives": 18
+    "fraud_rate_predicted": 0.009647371922821025,
+    "n_false_negatives": 3,
+    "n_false_positives": 24
   },
   "baseline": {
     "recall_min": 0.85,
@@ -74,21 +74,21 @@
     "checks": [
       {
         "metric": "Rappel (classe fraude)",
-        "value": 0.9393939393939394,
+        "value": 0.9545454545454546,
         "threshold": 0.85,
         "comparison": ">=",
         "passed": true
       },
       {
         "metric": "F1-score (classe fraude)",
-        "value": 0.8493150684931506,
+        "value": 0.8235294117647058,
         "threshold": 0.8,
         "comparison": ">=",
         "passed": true
       },
       {
         "metric": "Précision (classe fraude)",
-        "value": 0.775,
+        "value": 0.7241379310344828,
         "threshold": 0.55,
         "comparison": ">=",
         "passed": true
@@ -98,52 +98,52 @@
   },
   "feature_importance": [
     {
-      "feature": "nb_tx_7d",
-      "importance": 0.2367
-    },
-    {
       "feature": "location_risk_score",
-      "importance": 0.2284
+      "importance": 0.2543
     },
     {
-      "feature": "nb_tx_24h",
-      "importance": 0.1296
+      "feature": "nb_tx_7d",
+      "importance": 0.2172
     },
     {
       "feature": "ratio_amount_median",
-      "importance": 0.1294
+      "importance": 0.1303
+    },
+    {
+      "feature": "nb_tx_24h",
+      "importance": 0.1222
     },
     {
       "feature": "account_age_days",
-      "importance": 0.0954
+      "importance": 0.0901
     },
     {
       "feature": "time_since_last_tx",
-      "importance": 0.0591
+      "importance": 0.0665
     },
     {
       "feature": "distance_from_home",
-      "importance": 0.0448
+      "importance": 0.0464
     },
     {
       "feature": "avg_amount_30d",
-      "importance": 0.0203
-    },
-    {
-      "feature": "amount",
-      "importance": 0.0181
+      "importance": 0.0217
     },
     {
       "feature": "hour",
-      "importance": 0.0179
+      "importance": 0.0163
     },
     {
-      "feature": "transaction_type",
-      "importance": 0.0115
+      "feature": "amount",
+      "importance": 0.0138
     },
     {
       "feature": "merchant_category",
-      "importance": 0.0088
+      "importance": 0.0106
+    },
+    {
+      "feature": "transaction_type",
+      "importance": 0.0105
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
-  "model_version": "v1.3",
-  "iteration": 3,
-  "trained_at": "2026-11-04T14:27:31+00:00",
+  "model_version": "v1.4",
+  "iteration": 4,
+  "trained_at": "2026-11-19T02:18:18+00:00",
   "algorithm": "RandomForest",
-  "threshold": 0.1999999999999999,
+  "threshold": 0.2549999999999999,
   "params": {
     "n_estimators": 300,
     "max_depth": null,
@@ -13,7 +13,7 @@
   "data": {
     "n_samples": 60000,
     "fraud_ratio": 0.007,
-    "random_state": 1003
+    "random_state": 42
   },
   "features": {
     "numeric": [
