@@ -120,7 +120,8 @@ jobs:
       - name: Publication GHCR (main uniquement)
         if: github.ref == 'refs/heads/main'
         run: |
-          docker tag fraud-detector:${{ github.sha }} ghcr.io/${{ github.repository }}:latest
-          docker tag fraud-detector:${{ github.sha }} ghcr.io/${{ github.repository }}:${{ github.sha }}
-          docker push ghcr.io/${{ github.repository }}:latest
-          docker push ghcr.io/${{ github.repository }}:${{ github.sha }}
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker tag fraud-detector:${{ github.sha }} "$IMAGE:latest"
+          docker tag fraud-detector:${{ github.sha }} "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"
+          docker push "$IMAGE:${{ github.sha }}"
