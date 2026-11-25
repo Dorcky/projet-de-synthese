@@ -56,9 +56,10 @@ jobs:
         with:
           name: model-artifacts
           path: |
-            models/
-            reports/
+            mlops-fraud-detection/models/
+            mlops-fraud-detection/reports/
           retention-days: 30
+          if-no-files-found: error
 
       - name: Setup CML
         uses: iterative/setup-cml@v2
@@ -90,7 +91,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: model-artifacts
-          path: .
+          path: mlops-fraud-detection
 
       - name: Construction de l'image
         run: docker build -t fraud-detector:${{ github.sha }} .
