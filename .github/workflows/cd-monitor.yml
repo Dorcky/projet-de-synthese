@@ -25,6 +25,9 @@ jobs:
   drift-check:
     name: Détection de dérive
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mlops-fraud-detection
     steps:
       - name: Checkout
         uses: actions/checkout@v4
