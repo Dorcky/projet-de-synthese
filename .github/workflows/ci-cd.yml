@@ -60,11 +60,14 @@ jobs:
             reports/
           retention-days: 30
 
+      - name: Setup CML
+        uses: iterative/setup-cml@v2
+
       - name: CML — publication du rapport
+        continue-on-error: true
         env:
           REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          pip install cml
           cml publish reports/figures/class_distribution.png --md >> report.md
           cml publish reports/figures/confusion_matrix.png --md >> report.md
           cml publish reports/figures/feature_importance.png --md >> report.md
