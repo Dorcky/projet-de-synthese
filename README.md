@@ -66,6 +66,8 @@ projet-de-synthese/
 │   └── config
 │
 ├── mindmap.jpeg
+
+![Architecture MLOps Fraud Detection](./mindmap.jpeg)
 ├── README.md
 │
 └── mlops-fraud-detection/
