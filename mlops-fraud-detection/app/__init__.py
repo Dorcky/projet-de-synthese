@@ -26,7 +26,7 @@ if str(PROJECT_ROOT) not in sys.path:
 import joblib  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-from flask import Flask, jsonify, render_template, request  # noqa: E402
+from flask import Flask, jsonify, render_template, request, send_from_directory  # noqa: E402
 
 from app import db as database  # noqa: E402
 from app.validation import validate_transaction  # noqa: E402
@@ -316,6 +316,15 @@ def create_app(db_path: str | None = None) -> Flask:
             },
             "log_tail": (proc.stdout)[-1200:],
         })
+
+    @app.get("/favicon.ico")
+    @app.get("/favicon.svg")
+    def favicon():
+        return send_from_directory(
+            Path(__file__).resolve().parent / "static",
+            "favicon.svg",
+            mimetype="image/svg+xml",
+        )
 
     @app.errorhandler(404)
     def not_found(_):
