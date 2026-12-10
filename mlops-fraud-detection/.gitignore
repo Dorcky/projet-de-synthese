@@ -21,3 +21,8 @@ reports/drift_report.json
 # DVC / MLflow locaux (optionnels)
 mlruns/
 .dvc/
+mlflow.db
+mlflow.db-*
+mlartifacts/
+reports/evidently_drift_report.html
+*.bak

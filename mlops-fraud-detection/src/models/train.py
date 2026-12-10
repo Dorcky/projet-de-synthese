@@ -13,10 +13,19 @@ coûteuses en détection de fraude.
 from __future__ import annotations
 
 import numpy as np
+from pathlib import Path
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import f1_score, precision_score, recall_score, roc_auc_score
 
 from src.utils.helpers import p
+
+# --- MLflow tracking integration ---
+try:
+    import mlflow
+    import mlflow.sklearn
+    MLFLOW_AVAILABLE = True
+except ImportError:
+    MLFLOW_AVAILABLE = False
 
 try:  # XGBoost est l'alternative performante pour les classes déséquilibrées
     from xgboost import XGBClassifier
@@ -110,6 +119,7 @@ def train_models(cfg: dict) -> tuple[dict[str, object], list[dict]]:
 
     pos_weight = float((y_train == 0).sum()) / max(int((y_train == 1).sum()), 1)
     fitted: dict[str, object] = {}
+    run_ids: dict[str, str] = {}
     results: list[dict] = []
 
     for name, model in build_models(cfg).items():
@@ -128,6 +138,30 @@ def train_models(cfg: dict) -> tuple[dict[str, object], list[dict]]:
             "f1": float(f1_score(y_val, pred, zero_division=0)),
             "roc_auc": float(roc_auc_score(y_val, proba)),
         }
+        if MLFLOW_AVAILABLE:
+            db_file = (Path(__file__).resolve().parents[2] / "mlflow.db").resolve().as_posix()
+            tracking_uri = f"sqlite:///{db_file}"
+            mlflow.set_tracking_uri(tracking_uri)
+            mlflow.set_experiment("fraud-detection")
+            with mlflow.start_run(run_name=name):
+                mlflow.log_param("model_name", name)
+                mlflow.log_param("threshold", thr_info["threshold"])
+                mlflow.log_param("strategy", thr_info["strategy"])
+                mlflow.log_param("pos_weight", pos_weight)
+                for k, v in model.get_params(deep=False).items():
+                    if isinstance(v, (int, float, str, bool)):
+                        mlflow.log_param(k, v)
+                mlflow.log_metrics({
+                    f"val_{m_key}": m_val for m_key, m_val in val_metrics.items()
+                })
+                mlflow.sklearn.log_model(
+                    model,
+                    name="model",
+                    registered_model_name="fraud-detection-model",
+                    skops_trusted_types=["sklearn.tree._tree.Tree", "xgboost.core.Booster", "xgboost.sklearn.XGBClassifier"],
+                )
+                run_ids[name] = mlflow.active_run().info.run_id
+
         fitted[name] = model
         results.append({
             "name": name,
@@ -140,6 +174,29 @@ def train_models(cfg: dict) -> tuple[dict[str, object], list[dict]]:
             f"precision={val_metrics['precision']:.3f} f1={val_metrics['f1']:.3f} "
             f"AUC={val_metrics['roc_auc']:.3f} | seuil={thr_info['threshold']:.2f}"
         )
+    if MLFLOW_AVAILABLE and run_ids:
+        try:
+            from mlflow.tracking import MlflowClient
+
+            best = select_best_model(results, cfg)
+            best_run_id = run_ids.get(best["name"])
+            if best_run_id:
+                client = MlflowClient()
+                versions = client.search_model_versions("name = 'fraud-detection-model'")
+                matching = [v for v in versions if v.run_id == best_run_id]
+                if matching:
+                    latest_v = max(matching, key=lambda v: int(v.version))
+                    client.set_registered_model_alias(
+                        name="fraud-detection-model",
+                        alias="champion",
+                        version=str(latest_v.version),
+                    )
+                    print(
+                        f"[mlflow] Alias 'champion' -> fraud-detection-model v{latest_v.version} ({best['name']})"
+                    )
+        except Exception as exc:
+            print(f"[mlflow] Avertissement alias champion : {exc}")
+
     return fitted, results
 
 

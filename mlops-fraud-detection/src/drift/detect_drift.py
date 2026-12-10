@@ -19,6 +19,7 @@ déclenche alors une nouvelle itération du pipeline (boucle CD).
 from __future__ import annotations
 
 import numpy as np
+from pathlib import Path
 import pandas as pd
 
 try:
@@ -160,6 +161,8 @@ def detect_drift(
         reasons += [f"{f['feature']} (PSI={f.get('psi', f.get('total_variation'))})"
                     for f in drifted]
 
+    evidently_html = generate_evidently_report(reference_stats, live_df)
+
     return {
         "n_samples": int(len(live_df)),
         "reference_version": reference_stats.get("model_version", "unknown"),
@@ -175,4 +178,47 @@ def detect_drift(
         "drifted": bool(global_drift),
         "retrain_recommended": bool(global_drift),
         "reasons": reasons,
+        "evidently_report_html": str(evidently_html) if evidently_html else None,
     }
+
+
+# --- Evidently report integration ---
+def generate_evidently_report(
+    reference_stats: dict,
+    live_df: pd.DataFrame,
+    output_html: Path | None = None,
+) -> Path | None:
+    """Genere un rapport HTML Evidently 0.7+ en complement des tests PSI/KS/TV."""
+    try:
+        from evidently import DataDefinition, Dataset, Report
+        from evidently.presets import DataDriftPreset
+    except ImportError:
+        return None
+
+    try:
+        numeric_ref = reference_stats.get("numeric", {})
+        num_cols = [c for c in live_df.columns if c in numeric_ref and numeric_ref[c].get("sample")]
+        if not num_cols or live_df.empty:
+            return None
+
+        min_len = min(len(numeric_ref[c]["sample"]) for c in num_cols)
+        if min_len < 5:
+            return None
+
+        ref_data = {c: numeric_ref[c]["sample"][:min_len] for c in num_cols}
+        ref_df = pd.DataFrame(ref_data)
+        cur_df = live_df[num_cols].copy()
+
+        definition = DataDefinition(numerical_columns=num_cols)
+        ref_ds = Dataset.from_pandas(ref_df, data_definition=definition)
+        cur_ds = Dataset.from_pandas(cur_df, data_definition=definition)
+
+        report = Report([DataDriftPreset()])
+        snapshot = report.run(current_data=cur_ds, reference_data=ref_ds)
+
+        dest = output_html or (Path(__file__).resolve().parents[2] / "reports" / "evidently_drift_report.html")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        snapshot.save_html(str(dest))
+        return dest
+    except Exception:
+        return None

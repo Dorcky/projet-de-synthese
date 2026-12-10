@@ -59,3 +59,10 @@ node_modules/
 .env.local
 __pycache__/
 *.pyc
+mlflow.db
+mlflow.db-*
+mlruns/
+mlartifacts/
+reports/evidently_drift_report.html
+*.bak
+dvc-storage/
