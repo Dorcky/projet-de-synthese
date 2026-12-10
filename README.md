@@ -25,7 +25,7 @@ Application complète de **détection de fraude financière** conçue selon les 
 
 ## Architecture et cycle de vie
 
-!Architecture MLOps Fraud Detection
+<img src="./mindmap.jpeg" alt="Architecture MLOps Fraud Detection" width="900" />!Architecture MLOps Fraud Detection
 
 ### Vue d'ensemble des 5 piliers
 
@@ -419,27 +419,3 @@ Projet réalisé dans le cadre d'un projet de synthèse autour du Machine Learni
 ---
 
 **MLOps Fraud Detection — From Data to Deployment.**
-
-## Dernière étape : publier sur GitHub
-
-Dans PowerShell, exécutez :
-
-powershell
-
-```powershell
-$repoRoot = "F:\projet-de-synthese"
-
-Set-Location $repoRoot
-
-git add README.md mindmap.jpeg
-
-git status
-
-git commit -m "Add complete MLOps project documentation"
-
-git push origin main
-```
-
-## Architecture & Mindmap
-
-<img src="./mindmap.jpeg" alt="Architecture MLOps Fraud Detection" width="900" />
