@@ -67,7 +67,6 @@ projet-de-synthese/
 │
 ├── mindmap.jpeg
 
-![Architecture MLOps Fraud Detection](./mindmap.jpeg)
 ├── README.md
 │
 └── mlops-fraud-detection/
@@ -441,6 +440,6 @@ git commit -m "Add complete MLOps project documentation"
 git push origin main
 ```
 
-## Test d'affichage du Mindmap
+## Architecture & Mindmap
 
-<img src="./mindmap.jpeg" alt="Mindmap architecture MLOps" width="900" />![Mindmap GitHub Raw](https://raw.githubusercontent.com/Dorcky/projet-de-synthese/main/mindmap.jpeg)
+<img src="./mindmap.jpeg" alt="Architecture MLOps Fraud Detection" width="900" />
