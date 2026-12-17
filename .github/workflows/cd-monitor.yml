@@ -63,12 +63,13 @@ jobs:
           gh workflow run ci-cd.yml \
             -f retrain_reason="Data drift détecté par le monitoring CD"
 
+      - name: Setup CML
+        uses: iterative/setup-cml@v2
       - name: CML — commentaire d'alerte
         if: steps.drift.outputs.exit_code == '2'
         env:
           REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          pip install cml
           {
             echo "🚨 **Alerte Data Drift** — les requêtes de production s'écartent"
             echo "des données d'entraînement. Un nouveau cycle CI/CD a été déclenché."
