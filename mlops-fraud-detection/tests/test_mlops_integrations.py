@@ -61,6 +61,16 @@ def test_train_models_registers_champion_alias(monkeypatch, tmp_path: Path):
     orig_set_uri = mlflow.set_tracking_uri
     monkeypatch.setattr(mlflow, "set_tracking_uri", lambda _uri: orig_set_uri(sqlite_uri))
 
+    # --- BEST PRACTICE : Isolation des données de test (Dummy Data) ---
+    import numpy as np
+    dummy_processed_dir = tmp_path / "data" / "processed"
+    dummy_processed_dir.mkdir(parents=True, exist_ok=True)
+    np.save(dummy_processed_dir / "X_train.npy", np.random.rand(100, 10).astype(np.float32))
+    np.save(dummy_processed_dir / "y_train.npy", np.random.randint(0, 2, 100).astype(np.int32))
+    if "data" in cfg and isinstance(cfg["data"], dict):
+        monkeypatch.setitem(cfg["data"], "processed_dir", str(dummy_processed_dir))
+    # ------------------------------------------------------------------
+
     _, results = train_models(cfg)
     best = select_best_model(results, cfg)
 
