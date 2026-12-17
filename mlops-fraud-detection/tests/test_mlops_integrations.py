@@ -61,15 +61,20 @@ def test_train_models_registers_champion_alias(monkeypatch, tmp_path: Path):
     orig_set_uri = mlflow.set_tracking_uri
     monkeypatch.setattr(mlflow, "set_tracking_uri", lambda _uri: orig_set_uri(sqlite_uri))
 
-    # --- BEST PRACTICE : Isolation des données de test (Dummy Data) ---
+    # --- BEST PRACTICE : Isolation totale des données de test (Dummy Data) ---
     import numpy as np
     dummy_processed_dir = tmp_path / "data" / "processed"
     dummy_processed_dir.mkdir(parents=True, exist_ok=True)
+    
+    # Création des 4 fichiers attendus par train_models (lignes 115-118 de train.py)
     np.save(dummy_processed_dir / "X_train.npy", np.random.rand(100, 10).astype(np.float32))
     np.save(dummy_processed_dir / "y_train.npy", np.random.randint(0, 2, 100).astype(np.int32))
-    if "data" in cfg and isinstance(cfg["data"], dict):
-        monkeypatch.setitem(cfg["data"], "processed_dir", str(dummy_processed_dir))
-    # ------------------------------------------------------------------
+    np.save(dummy_processed_dir / "X_val.npy", np.random.rand(20, 10).astype(np.float32))
+    np.save(dummy_processed_dir / "y_val.npy", np.random.randint(0, 2, 20).astype(np.int32))
+    
+    # On force la configuration à utiliser ce dossier temporaire (clé exacte : paths -> data_processed)
+    monkeypatch.setitem(cfg["paths"], "data_processed", str(dummy_processed_dir))
+    # --------------------------------------------------------------------------
 
     _, results = train_models(cfg)
     best = select_best_model(results, cfg)
